@@ -1,0 +1,84 @@
+# Staging preview on GitHub Pages: https://nedelsa-git.github.io/website/
+#
+# This is NOT the production deploy. The real site is nedelsa.co, and this copy
+# is deliberately blocked from search engines so it cannot compete with it for
+# the same terms. Two things do not work here and are expected to fail:
+#   - public/_redirects is Cloudflare-only, so the legacy Squarespace URLs 404
+#   - the site is served from /website/, not the domain root
+name: Deploy staging to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let a running deploy finish rather than cancelling it mid-publish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+        with:
+          # Turns Pages on the first time this runs, so it needs no click in
+          # Settings. Harmless once it is already enabled.
+          enablement: true
+
+      - run: npm ci
+
+      - name: Build
+        env:
+          SITE: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: npm run build
+
+      - name: Check the build
+        run: npm run audit
+
+      - name: Rewrite root-absolute paths for the /website subpath
+        # Astro's `base` prefixes its own /_astro/ assets but leaves hardcoded
+        # strings like /images/... and /about untouched, so those 404 on a
+        # project page. The negative lookahead stops a double prefix.
+        run: |
+          B='${{ steps.pages.outputs.base_path }}'
+          find dist -name '*.html' -print0 \
+            | xargs -0 perl -pi -e "s{\\b(href|src)=\"/(?!website/)}{\$1=\"$B/}g"
+          perl -pi -e "s{\"/(?!website/)}{\"$B/}g" dist/site.webmanifest
+
+      - name: Block search engines on the staging copy
+        # This copy is public but must never be indexed: duplicate content
+        # would compete with nedelsa.co for the same local search terms.
+        run: |
+          printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
+          rm -f dist/sitemap-index.xml dist/sitemap-0.xml
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

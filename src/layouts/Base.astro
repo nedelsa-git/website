@@ -22,8 +22,14 @@ const { title, description, canonical, ogImage = "/images/og-default.jpg", schem
 // but Cloudflare Pages serves that at "/about" and 308s the .html form away.
 // Canonicals must point at the URL that actually returns 200, and match the
 // sitemap and the internal links.
+// Strip the deploy base too: the GitHub Pages staging copy builds under
+// /website/, but its canonicals should still name the production URL — that is
+// what keeps a public staging site from competing with nedelsa.co.
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const rawPath = canonical ?? Astro.url.pathname;
-const cleanPath = rawPath.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+const cleanPath = (base && rawPath.startsWith(base) ? rawPath.slice(base.length) : rawPath)
+  .replace(/\/index\.html$/, "/")
+  .replace(/\.html$/, "");
 const canonicalUrl = new URL(cleanPath, site.url).href.replace(/\/$/, "") || site.url;
 const fullTitle = title.includes(site.shortName) ? title : `${title} | ${site.name}`;
 

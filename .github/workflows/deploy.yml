@@ -37,8 +37,10 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
         with:
-          # Turns Pages on the first time this runs, so it needs no click in
-          # Settings. Harmless once it is already enabled.
+          # Does not work as a first-run switch: the job token cannot create a
+          # Pages site ("Resource not accessible by integration"). Pages was
+          # turned on by hand in Settings -> Pages -> Source: GitHub Actions.
+          # Kept because it is a no-op once the site exists.
           enablement: true
 
       - run: npm ci

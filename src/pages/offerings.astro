@@ -1,0 +1,155 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import CurvedSection from "../components/CurvedSection.astro";
+import { whatsappLink } from "../data/site";
+
+// Copy ported from the live /offerings page, lightly tightened. Nothing added.
+const offerings = [
+  {
+    id: "classes",
+    title: "Offline and online baking classes",
+    body: "Both offline and online classes, group or one-to-one. Custom courses available as well.",
+    points: [],
+    cta: { label: "See all classes", href: "/classes", external: false },
+  },
+  {
+    id: "corporate-cakes",
+    title: "Corporate celebration cakes",
+    body: "A custom-designed cake adds a touch of elegance to a corporate event, celebrates a milestone, and gives everyone involved something to remember.",
+    points: [
+      "Company anniversary celebrations",
+      "Team victory parties",
+      "Client appreciation events",
+      "Product launches",
+    ],
+    cta: null,
+  },
+  {
+    id: "corporate-activities",
+    title: "Corporate baking activities",
+    body: "An interactive way to boost team morale and spark creativity. Built for team-building events, employee appreciation days, or simply adding something different to an office gathering.",
+    points: [],
+    cta: null,
+  },
+  {
+    id: "dessert-tables",
+    title: "Dessert tables",
+    body: "Catering options to suit the event.",
+    points: [
+      "Elegant dessert buffets: miniature pastries, cakes, cookies and bite-sized things",
+      "Custom cakes and dessert tables built around your theme or brand",
+      "Individually packaged treats, for conferences and large gatherings",
+      "Themed dessert stations, from a chocolate fountain to a gourmet cookie assortment",
+    ],
+    cta: null,
+  },
+  {
+    id: "hampers",
+    title: "Cake hampers and bulk gifting",
+    body: "Curated hampers for birthdays, congratulations, thank-yous, and corporate gifting at volume.",
+    points: [],
+    cta: null,
+  },
+];
+---
+
+<Base
+  title="Corporate Cakes, Workshops and Hampers"
+  description="Beyond classes: corporate celebration cakes, team baking activities, dessert tables and bulk cake hampers from Nedelsa by Sona in Delhi and Greater Noida."
+>
+  <CurvedSection tone="sand" curveBottom>
+    <div class="head">
+      <span class="eyebrow">Offerings</span>
+      <h1>Everything Nedelsa does beyond the classroom</h1>
+      <p class="lead">
+        Cakes, corporate activities, dessert tables and hampers &mdash; made in the same
+        kitchen, by the person who teaches the classes.
+      </p>
+    </div>
+  </CurvedSection>
+
+  <CurvedSection tone="cream">
+    <div class="list">
+      {
+        offerings.map((o) => (
+          <section class="item" id={o.id}>
+            <h2>{o.title}</h2>
+            <p>{o.body}</p>
+            {o.points.length > 0 && (
+              <ul>
+                {o.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+            )}
+            {o.cta && (
+              <Button href={o.cta.href} variant="ghost">
+                {o.cta.label}
+              </Button>
+            )}
+          </section>
+        ))
+      }
+    </div>
+
+    <div class="ask">
+      <p class="lead">Tell Sona what the occasion is and roughly how many people.</p>
+      <Button href={whatsappLink("Hi Sona, I'd like to ask about an order.")} variant="primary" external>
+        Ask about an order
+      </Button>
+    </div>
+  </CurvedSection>
+</Base>
+
+<style>
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .head h1 {
+    max-width: min(20ch, 100%);
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    max-width: var(--width-prose);
+  }
+  .item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--rule);
+  }
+  .item:last-child {
+    border-bottom: 0;
+  }
+  .item p {
+    color: var(--soft);
+  }
+  .item ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-left: var(--space-5);
+    color: var(--soft);
+    max-width: min(62ch, 100%);
+  }
+
+  .ask {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+    padding: var(--space-6);
+    background: var(--sand);
+    border-radius: var(--radius-lg);
+    max-width: var(--width-prose);
+  }
+</style>

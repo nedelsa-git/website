@@ -1,0 +1,140 @@
+---
+import { reviews, featuredReviews, aggregate, hasReviews, type Review } from "../data/reviews";
+import { site } from "../data/site";
+
+interface Props {
+  /** "featured" = homepage subset. "all" = the /reviews page. */
+  mode?: "featured" | "all";
+  heading?: string;
+}
+const { mode = "featured", heading = "What students say" } = Astro.props;
+
+const list: Review[] = mode === "all" ? reviews : featuredReviews;
+const show = hasReviews && list.length > 0;
+
+const stars = (n: number) => "★".repeat(n) + "☆".repeat(5 - n);
+const when = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+---
+
+{
+  show && (
+    <div class="reviews">
+      <div class="rev-head">
+        <span class="eyebrow">From Google</span>
+        <h2>{heading}</h2>
+        {aggregate && (
+          <p class="agg">
+            <span class="stars" aria-hidden="true">
+              {stars(Math.round(aggregate.rating))}
+            </span>
+            <span>
+              <b class="num">{aggregate.rating.toFixed(1)}</b> from{" "}
+              <span class="num">{aggregate.count}</span> Google reviews
+            </span>
+          </p>
+        )}
+      </div>
+
+      <ul class="rev-list">
+        {list.map((r) => (
+          <li class="rev">
+            <span class="stars" aria-label={`${r.rating} out of 5`}>
+              {stars(r.rating)}
+            </span>
+            <blockquote>{r.text}</blockquote>
+            <cite>
+              {r.author}
+              <time datetime={r.date}>{when(r.date)}</time>
+            </cite>
+          </li>
+        ))}
+      </ul>
+
+      <p class="more">
+        {mode === "featured" && reviews.length > list.length && (
+          <a href="/reviews">Read all {reviews.length} reviews</a>
+        )}
+        {mode === "all" && site.reviewLink && (
+          <a href={site.reviewLink} rel="noopener noreferrer" target="_blank">
+            See them on Google
+          </a>
+        )}
+      </p>
+    </div>
+  )
+}
+
+<style>
+  .rev-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-7);
+  }
+  .agg {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    color: var(--soft);
+    font-size: 15px;
+  }
+  .agg b {
+    color: var(--ink);
+    font-size: 18px;
+  }
+
+  /* Gold is the conventional colour for a rating and does not compete with the
+     terracotta CTA. Sanctioned third use of --gold; see DESIGN.md. */
+  .stars {
+    color: var(--gold);
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    line-height: 1;
+  }
+
+  /* Masonry-ish: reviews vary a lot in length, and a strict grid leaves big
+     gaps under the short ones. Columns let them pack. */
+  .rev-list {
+    columns: 3 300px;
+    column-gap: var(--space-5);
+    list-style: none;
+    padding: 0;
+  }
+  .rev {
+    break-inside: avoid;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    margin-bottom: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    box-shadow: var(--shadow-sm);
+  }
+  .rev blockquote {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.6;
+    white-space: pre-line;
+  }
+  .rev cite {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-style: normal;
+    font-weight: 650;
+    font-size: 14px;
+  }
+  .rev time {
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--soft);
+  }
+
+  .more {
+    margin-top: var(--space-4);
+  }
+</style>

@@ -1,0 +1,33 @@
+# Cloudflare Pages redirect map for the Squarespace -> Astro migration.
+# Source of truth: https://nedelsa.co/sitemap.xml as of 2026-07-30 (15 URLs).
+# Format: /from  /to  status
+#
+# Rule: every URL that existed on the old site resolves to something on the new
+# one. Nothing 404s. Anything whose path is unchanged is deliberately absent.
+
+# --- duplicate homepage (Squarespace serves both / and /home) ---
+/home                     /                          301
+
+# --- renamed pages ---
+/contactus                /contact                   301
+/list-of-courses          /classes                   301
+/short-term-classes       /classes#workshops         301
+
+# --- course pages, now nested under /classes ---
+/beginner-baking-course   /classes/beginner-baking-course   301
+/advanced-baking-course   /classes/home-baker-starter-pack  301
+
+# --- Squarespace template demo pages, removed ---
+# /welcome listed two fictional cofounders ("Kelsey Sun", "Mack Passero").
+# /podcast listed three fictional episodes. Neither was ever real content.
+/welcome                  /about                     301
+/podcast                  /                          301
+
+# --- events: both entries were template demos dated 2023 ---
+/events                   /offerings                 301
+/events/*                 /offerings                 301
+
+# --- blog: currently one placeholder post ("Blog Post Title One").
+# When the real blog ships, delete these two lines first. ---
+/blog                     /                          301
+/blog/*                   /                          301

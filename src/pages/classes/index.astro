@@ -1,0 +1,96 @@
+---
+import Base from "../../layouts/Base.astro";
+import CourseCard from "../../components/CourseCard.astro";
+import CurvedSection from "../../components/CurvedSection.astro";
+import { programmes, workshops, courses } from "../../data/courses";
+import { site } from "../../data/site";
+
+const itemList = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Baking classes at Nedelsa by Sona",
+  itemListElement: courses.map((c, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    url: `${site.url}/classes/${c.slug}`,
+    name: c.title,
+  })),
+};
+---
+
+<Base
+  title="Baking Classes and Workshops"
+  description="Every class at Nedelsa: three and four week baking programmes, plus weekend masterclasses in doughnuts, cupcakes, breads, brownies, tea cakes and cookies."
+  schema={itemList}
+>
+  <CurvedSection tone="sand" curveBottom>
+    <div class="head">
+      <span class="eyebrow">Classes</span>
+      <h1>Master everything from fundamental techniques to classic recipes</h1>
+      <p class="lead">
+        Two multi-week programmes for people building toward a business, and seven weekend
+        masterclasses for a single technique done properly. Group and one-to-one, offline in
+        Central Delhi, Greater Noida and online.
+      </p>
+    </div>
+  </CurvedSection>
+
+  <CurvedSection tone="cream" id="programmes">
+    <div class="sec-head">
+      <h2>Programmes</h2>
+      <p class="lead">Three to four weeks. Start at the theory, finish able to take an order.</p>
+    </div>
+    <div class="grid grid--2">
+      {programmes.map((c) => <CourseCard course={c} />)}
+    </div>
+  </CurvedSection>
+
+  <CurvedSection tone="sand" id="workshops">
+    <div class="sec-head">
+      <h2>Weekend masterclasses</h2>
+      <p class="lead">
+        One or two days on a single technique. Every one covers pricing and packaging
+        alongside the recipes.
+      </p>
+    </div>
+    <div class="grid grid--3">
+      {workshops.map((c) => <CourseCard course={c} />)}
+    </div>
+  </CurvedSection>
+</Base>
+
+<style>
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: min(26ch, 100%);
+  }
+  .head h1 {
+    max-width: min(18ch, 100%);
+  }
+  .head .lead {
+    max-width: min(58ch, 100%);
+  }
+  .sec-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-7);
+  }
+  .grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .grid--2 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  .grid--3 {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  @media (min-width: 700px) {
+    .head {
+      max-width: none;
+    }
+  }
+</style>

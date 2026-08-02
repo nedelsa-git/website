@@ -1,0 +1,346 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import CourseCard from "../components/CourseCard.astro";
+import CurvedSection from "../components/CurvedSection.astro";
+import CalloutBand from "../components/CalloutBand.astro";
+import ArchImage from "../components/ArchImage.astro";
+import Reviews from "../components/Reviews.astro";
+import { hasReviews, aggregate } from "../data/reviews";
+import { programmes, workshops } from "../data/courses";
+import { site, locationLine, whatsappLink } from "../data/site";
+
+const eggless = workshops.filter((w) => w.eggless);
+
+// Ported from the three-up block on the current homepage.
+const promises = [
+  { title: "Easy recipes", body: "With step-by-step guidance." },
+  {
+    title: "Engaging hands-on classes",
+    body: "We cater to all skill levels, from curious beginners to seasoned bakers looking to refine their techniques.",
+  },
+  {
+    title: "Fun baking activities",
+    body: "Exciting baking activities designed to spark creativity and laughter in the kitchen.",
+  },
+];
+---
+
+<Base
+  title="Baking Classes in Delhi and Greater Noida"
+  description="Hands-on baking classes with Sona Gupta in Central Delhi and Greater Noida. Multi-week programmes for home bakers who want to sell, plus weekend workshops."
+>
+  <!-- ---------- hero ---------- -->
+  <CurvedSection tone="sand" curveBottom class="hero-sec">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">{locationLine}</span>
+        <h1>Learn to bake well enough to sell.</h1>
+        <p class="lead">
+          Sona is {site.founder.blurb}. Fifty-plus home bakers have trained at her bench, and
+          the four-week programme finishes with the part most classes skip: photography,
+          pricing and packaging.
+        </p>
+        <div class="hero-ctas">
+          <Button href={whatsappLink()} variant="primary" external>Ask about the next batch</Button>
+          <Button href="/classes" variant="ghost">See all classes</Button>
+        </div>
+        <ul class="trust">
+          {aggregate && (
+            <li>
+              <b class="num">{aggregate.rating.toFixed(1)}★</b> from{" "}
+              <span class="num">{aggregate.count}</span> Google reviews
+            </li>
+          )}
+          <li><b>50+</b> home bakers trained</li>
+          <li><b>Eggless</b> options throughout</li>
+        </ul>
+      </div>
+      <ArchImage
+        src="/images/hero-sona.webp"
+        alt="A Nedelsa student in an apron standing behind two finished celebration cakes at the studio"
+        loading="eager"
+        class="hero-img"
+      />
+    </div>
+  </CurvedSection>
+
+  <!-- ---------- what you get ---------- -->
+  <CurvedSection tone="cream">
+    <ul class="promises">
+      {
+        promises.map((p) => (
+          <li>
+            <h2>{p.title}</h2>
+            <p>{p.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </CurvedSection>
+
+  <!-- ---------- programmes ---------- -->
+  <CurvedSection tone="sand">
+    <div class="sec-head">
+      <span class="eyebrow">Programmes</span>
+      <h2>Three and four week courses</h2>
+      <p class="lead">
+        The long-form courses. Start at the theory, finish able to take an order.
+      </p>
+    </div>
+    <div class="grid grid--2">
+      {programmes.map((c) => <CourseCard course={c} />)}
+    </div>
+  </CurvedSection>
+
+  <!-- ---------- workshops ---------- -->
+  <CurvedSection tone="cream">
+    <div class="sec-head">
+      <span class="eyebrow">Weekend workshops</span>
+      <h2>One and two day masterclasses</h2>
+      <p class="lead">
+        A single technique, taught properly, in a weekend. Every workshop covers pricing
+        and packaging alongside the recipes.
+      </p>
+    </div>
+    <div class="grid grid--3">
+      {workshops.slice(0, 6).map((c) => <CourseCard course={c} />)}
+    </div>
+    <p class="more">
+      <a href="/classes">All {workshops.length} workshops</a>
+    </p>
+  </CurvedSection>
+
+  <!-- ---------- eggless ---------- -->
+  <CurvedSection tone="sand">
+    <div class="split">
+      <img
+        src="/images/class-bench.webp"
+        width="1040"
+        height="780"
+        loading="lazy"
+        decoding="async"
+        alt="A student piping muffin batter into a lined tray on the studio bench during a Nedelsa class"
+        class="split-img"
+      />
+      <div class="split-copy">
+        <span class="eyebrow">No compromise</span>
+        <h2>Most of the workshops are 100% eggless</h2>
+        <p>
+          Brownies with proper cracks, tea cakes that stay moist, cookies that hold their
+          shape &mdash; all without eggs, premix, artificial colour, flavour or preservatives.
+          Not a substitution tacked onto an egg recipe, but the recipe built that way.
+        </p>
+        <ul class="pill-list">
+          {eggless.map((c) => <li><a href={`/classes/${c.slug}`}>{c.title}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </CurvedSection>
+
+  <!-- ---------- reviews (renders only when reviews.ts is populated) ---------- -->
+  {
+    hasReviews && (
+      <CurvedSection tone="cream">
+        <Reviews />
+      </CurvedSection>
+    )
+  }
+
+  <!-- ---------- story ---------- -->
+  <CurvedSection tone="biscuit">
+    <div class="split split--reverse">
+      <div class="split-copy">
+        <span class="eyebrow">Meet your instructor</span>
+        <h2>{site.founder.name}</h2>
+        <p>
+          &ldquo;Hey, I am Sona, a software engineer turned baker, tutor and entrepreneur.
+          Baking isn&rsquo;t just a job for me, it&rsquo;s a full-blown love affair.&rdquo;
+        </p>
+        <p>
+          She teaches both group classes and one-to-one, in Central Delhi, Greater Noida and
+          online. The courses are built for people who want to bake for other people &mdash;
+          which is why they end on vendors, costing and shelf life rather than on a photograph.
+        </p>
+        <Button href="/about" variant="ghost">Read Sona&rsquo;s story</Button>
+      </div>
+      <ArchImage
+        src="/images/cake-wall.webp"
+        alt="A finished cake topped with fresh flowers, photographed in front of the Nedelsa logo wall"
+        width={800}
+        height={600}
+      />
+    </div>
+  </CurvedSection>
+
+  <!-- ---------- callout ---------- -->
+  <CurvedSection tone="cream">
+    <CalloutBand
+      title="Not sure which class to start with?"
+      subtitle="Send Sona a message and describe what you want to be able to bake. She will tell you where to start, even if the answer is a workshop rather than a programme."
+    >
+      <Button href={whatsappLink("Hi Sona, I'm not sure which class to start with.")} variant="ghost" external class="band-cta">
+        Message on WhatsApp
+      </Button>
+    </CalloutBand>
+
+    <p class="community">
+      Already know you want in? <a href={site.social.whatsappCommunity} rel="noopener noreferrer" target="_blank">
+        Join the Nedelsa WhatsApp community</a> &mdash; new batch dates are announced there first.
+    </p>
+  </CurvedSection>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+  }
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+  .hero-copy h1 {
+    font-size: clamp(34px, 6vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin-top: var(--space-2);
+  }
+  :global(.hero-img) {
+    max-width: 380px;
+    justify-self: end;
+  }
+
+  .trust {
+    display: flex;
+    gap: var(--space-5);
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-3);
+    font-size: 13.5px;
+    color: var(--soft);
+  }
+  .trust b {
+    color: var(--olive-deep);
+    font-weight: 650;
+  }
+
+  .sec-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-7);
+  }
+
+  .promises {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-6);
+    list-style: none;
+    padding: 0;
+  }
+  .promises li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: 2px solid var(--crust);
+  }
+  .promises h2 {
+    font-size: 21px;
+  }
+  .promises p {
+    color: var(--soft);
+    font-size: 15px;
+  }
+
+  .community {
+    text-align: center;
+    margin-top: var(--space-6);
+    margin-inline: auto;
+    color: var(--soft);
+    font-size: 15px;
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .grid--2 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  .grid--3 {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .more {
+    margin-top: var(--space-6);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+  }
+  .split--reverse .split-copy {
+    order: 1;
+  }
+  .split-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+  .split-img {
+    border-radius: var(--radius-lg);
+    width: 100%;
+    height: auto;
+  }
+
+  .pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+  }
+  .pill-list a {
+    display: inline-block;
+    background: var(--olive-tint);
+    color: var(--olive-deep);
+    border-radius: var(--radius-pill);
+    padding: 6px 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .pill-list a:hover {
+    background: var(--crust);
+  }
+
+  :global(.band-cta) {
+    background: #fff !important;
+    color: var(--terra) !important;
+    border-color: #fff !important;
+  }
+
+  @media (max-width: 800px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+    :global(.hero-img) {
+      justify-self: start;
+      max-width: 300px;
+    }
+  }
+</style>

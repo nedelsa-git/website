@@ -1,0 +1,113 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import CurvedSection from "../components/CurvedSection.astro";
+import { site, publishedLocations, whatsappLink } from "../data/site";
+---
+
+<Base
+  title="Contact"
+  description="Get in touch with Nedelsa by Sona in Central Delhi and Greater Noida. WhatsApp is the fastest way to ask about class dates, pricing and availability."
+>
+  <CurvedSection tone="sand" curveBottom>
+    <div class="head">
+      <span class="eyebrow">Contact</span>
+      <h1>Tell Sona what you want to be able to bake</h1>
+      <p class="lead">
+        WhatsApp is the fastest way to reach her. Say roughly where you are starting from and
+        she will point you at the right class, even if that is a one-day workshop rather than
+        a programme.
+      </p>
+      <Button href={whatsappLink()} variant="primary" external>Message on WhatsApp</Button>
+    </div>
+  </CurvedSection>
+
+  <CurvedSection tone="cream">
+    <div class="cols">
+      <section class="col">
+        <h2>Reach us</h2>
+        <dl>
+          <div>
+            <dt>WhatsApp and phone</dt>
+            <dd><a href={`tel:${site.contact.phone}`}>{site.contact.phoneDisplay}</a></dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></dd>
+          </div>
+          <div>
+            <dt>Instagram</dt>
+            <dd>
+              <a href={site.social.instagram} rel="noopener noreferrer" target="_blank">
+                {site.social.instagramHandle}
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="col">
+        <h2>Studio</h2>
+        <dl>
+          {
+            publishedLocations.map((l) => (
+              <div>
+                <dt>{l.name}</dt>
+                <dd>{l.streetAddress ?? l.region}</dd>
+              </div>
+            ))
+          }
+          <div>
+            <dt>Online</dt>
+            <dd>Live online classes run alongside the offline batches.</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </CurvedSection>
+</Base>
+
+<style>
+  .head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+  .head h1 {
+    max-width: min(22ch, 100%);
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-7);
+    max-width: var(--width-prose);
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .col h2 {
+    font-size: 20px;
+  }
+  dl {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: 0;
+  }
+  dt {
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 3px;
+  }
+  dd {
+    margin: 0;
+    font-size: 16px;
+  }
+</style>

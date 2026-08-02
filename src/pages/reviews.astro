@@ -1,0 +1,83 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import CurvedSection from "../components/CurvedSection.astro";
+import Reviews from "../components/Reviews.astro";
+import { reviews, aggregate } from "../data/reviews";
+import { site, whatsappLink } from "../data/site";
+
+// Review schema, one node per transcribed review, attached to the business.
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": `${site.url}/#business`,
+  name: site.name,
+  ...(aggregate
+    ? {
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: aggregate.rating,
+          reviewCount: aggregate.count,
+        },
+      }
+    : {}),
+  review: reviews.map((r) => ({
+    "@type": "Review",
+    author: { "@type": "Person", name: r.author },
+    datePublished: r.date,
+    reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
+    reviewBody: r.text,
+  })),
+};
+---
+
+<Base
+  title="Student Reviews"
+  description={`${aggregate?.count ?? ""} Google reviews of Nedelsa's baking classes, rated ${aggregate?.rating.toFixed(1) ?? ""} out of 5 by students in Delhi and Greater Noida.`}
+  schema={schema}
+>
+  <CurvedSection tone="sand" curveBottom>
+    <div class="head">
+      <span class="eyebrow">Reviews</span>
+      <h1>What students say about Nedelsa</h1>
+      <p class="lead">
+        Every review below is copied word for word from the Google Business Profile,
+        including the spelling. Nothing has been edited or written on anyone's behalf.
+      </p>
+      <Button href={site.reviewLink} variant="ghost" external>Verify on Google</Button>
+    </div>
+  </CurvedSection>
+
+  <CurvedSection tone="cream">
+    <Reviews mode="all" heading="All reviews" />
+  </CurvedSection>
+
+  <CurvedSection tone="sand">
+    <div class="cta">
+      <h2>Want to be the next one?</h2>
+      <p class="lead">
+        Tell Sona what you want to be able to bake and she will point you at the right
+        class.
+      </p>
+      <Button href={whatsappLink()} variant="primary" external>Ask about the next batch</Button>
+    </div>
+  </CurvedSection>
+</Base>
+
+<style>
+  .head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+  .head h1 {
+    max-width: min(20ch, 100%);
+  }
+  .cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+</style>

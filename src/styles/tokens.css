@@ -1,0 +1,73 @@
+/* Nedelsa design tokens.
+   Authoritative source: ../../DESIGN.md — change that first, then this.
+   Single light theme, deliberately. There is no dark variant. */
+
+:root {
+  color-scheme: light;
+
+  /* ---- PRIMARY: beige ramp, near-white and warm ---- */
+  --cream: #fdfbf7; /* page ground */
+  --sand: #f9f4ea; /* alternating bands, hero panel */
+  --biscuit: #f2ebdc; /* third step, curved-edge fills */
+  --crust: #e7dcc8; /* deepest step: borders and shapes, never a full band */
+  --panel: #ffffff; /* cards */
+
+  /* ---- SECONDARY: olive. Two jobs only. ---- */
+  --olive: #5f6b42; /* ghost-button border */
+  --olive-deep: #454e2e; /* ghost-button text, trust numerals */
+  --olive-tint: #e9e9dc; /* seat chip background */
+
+  /* ---- ACCENT: terracotta. One loud thing per screen. ---- */
+  --terra: #a9512f;
+  --terra-bright: #c4703f; /* decorative discs only, never text */
+  --terra-wash: #f8ede3;
+
+  /* ---- HERITAGE: gold. The mark and hairlines only. ---- */
+  --gold: #a57d25;
+
+  /* ---- Text: warm, on the beige hue ---- */
+  --ink: #2b2114;
+  --soft: #6b5c46;
+  --rule: #ede3d2;
+
+  /* ---- Semantic. State only, never decoration. ---- */
+  --ok: #4a6b3c;
+  --warn: #a9512f;
+  --stop: #8f3520;
+
+  /* ---- Type ---- */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Fraunces is always set with its soft axes engaged. */
+  --display-axes: "opsz" 72, "SOFT" 24, "WONK" 1;
+
+  /* ---- Spacing, 4px base ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --section-y: clamp(56px, 9vw, 112px);
+
+  /* ---- Shape ---- */
+  --radius-pill: 999px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  /* Arched portrait frame: fully round at top, barely round at base. */
+  --radius-arch: 50% 50% 8% 8% / 38% 38% 4% 4%;
+
+  /* Warm-tinted, never neutral grey: grey on beige looks dirty. */
+  --shadow-sm: 0 2px 4px rgba(60, 44, 20, 0.04);
+  --shadow-md:
+    0 2px 4px rgba(60, 44, 20, 0.04), 0 14px 34px -18px rgba(60, 44, 20, 0.2);
+
+  /* ---- Layout ---- */
+  --width-content: 1120px;
+  --width-prose: 680px;
+}

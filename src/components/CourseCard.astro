@@ -1,0 +1,127 @@
+---
+import Button from "./Button.astro";
+import { formatPrice, type Course } from "../data/courses";
+import { whatsappLink } from "../data/site";
+
+interface Props {
+  course: Course;
+  /** Real inventory only. Leave undefined until seats are actually tracked —
+      an invented seat count is manufactured urgency and we do not do that. */
+  seats?: number;
+}
+const { course, seats } = Astro.props;
+const hasSeats = typeof seats === "number";
+const low = hasSeats && seats! > 0 && seats! <= 2;
+const soldOut = seats === 0;
+// Built here rather than inline: a `<=` inside JSX is parsed as a tag.
+const seatLabel = !hasSeats
+  ? null
+  : soldOut
+    ? "Sold out"
+    : low
+      ? `${seats} seats left`
+      : `${seats} seats`;
+const cta = `Hi Sona, I'd like to know about the next ${course.title} batch.`;
+---
+
+<article class:list={["card", soldOut && "card--full"]}>
+  <div class="head">
+    <span class="eyebrow">
+      {course.kind === "programme" ? "Programme" : "Weekend workshop"}
+    </span>
+    <h3><a href={`/classes/${course.slug}`}>{course.title}</a></h3>
+    <p class="meta">
+      {course.duration}
+      {course.eggless && <> &middot; <span class="egg">100% eggless</span></>}
+    </p>
+    <p class="blurb small">{course.blurb}</p>
+  </div>
+
+  <div class="foot">
+    <span class="price num">{formatPrice(course)}</span>
+    {seatLabel && (
+      <span class:list={["seats", (low || soldOut) && "seats--low"]}>{seatLabel}</span>
+    )}
+  </div>
+
+  {
+    soldOut ? (
+      <Button href={whatsappLink(`Hi Sona, please add me to the waitlist for ${course.title}.`)} variant="ghost" external>
+        Join the waitlist
+      </Button>
+    ) : (
+      <Button href={whatsappLink(cta)} variant="primary" external>
+        Ask about the next batch
+      </Button>
+    )
+  }
+</article>
+
+<style>
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    height: 100%;
+  }
+  .card--full {
+    opacity: 0.72;
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .head h3 {
+    font-size: 22px;
+  }
+  .head h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .head h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--crust);
+  }
+  .egg {
+    color: var(--olive-deep);
+    font-weight: 600;
+  }
+  .blurb {
+    color: var(--soft);
+  }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin-top: auto;
+  }
+  .price {
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .seats {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 650;
+    border-radius: var(--radius-pill);
+    padding: 4px 11px;
+    background: var(--olive-tint);
+    color: var(--olive-deep);
+  }
+  .seats--low {
+    background: var(--terra-wash);
+    color: var(--terra);
+  }
+</style>

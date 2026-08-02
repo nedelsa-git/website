@@ -1,0 +1,107 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site, publishedLocations } from "../data/site";
+import { aggregate } from "../data/reviews";
+
+interface Props {
+  /** Under 60 characters. The site name is appended automatically. */
+  title: string;
+  description: string;
+  /** Path only, e.g. "/classes". Defaults to the current URL. */
+  canonical?: string;
+  ogImage?: string;
+  /** Extra JSON-LD to merge alongside the site-wide LocalBusiness graph. */
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description, canonical, ogImage = "/images/og-default.jpg", schema } = Astro.props;
+
+const canonicalUrl = new URL(canonical ?? Astro.url.pathname, site.url).href.replace(/\/$/, "") || site.url;
+const fullTitle = title.includes(site.shortName) ? title : `${title} | ${site.name}`;
+
+const localBusiness = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": `${site.url}/#business`,
+  name: site.name,
+  description: site.tagline,
+  url: site.url,
+  telephone: site.contact.phone,
+  email: site.contact.email,
+  image: `${site.url}/images/logo-mark.png`,
+  priceRange: "₹₹",
+  sameAs: [site.social.instagram],
+  address: publishedLocations.map((l) => ({
+    "@type": "PostalAddress",
+    addressLocality: l.name,
+    addressRegion: l.region,
+    addressCountry: "IN",
+    ...(l.streetAddress ? { streetAddress: l.streetAddress } : {}),
+    ...(l.postalCode ? { postalCode: l.postalCode } : {}),
+  })),
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: site.openingHours.days,
+    opens: site.openingHours.opens,
+    closes: site.openingHours.closes,
+  },
+  founder: {
+    "@type": "Person",
+    name: site.founder.name,
+    jobTitle: site.founder.role,
+  },
+  // Only on the homepage, which is the only page that renders the rating.
+  // Google requires an AggregateRating to be visible on the page carrying it.
+  ...(aggregate && Astro.url.pathname === "/"
+    ? {
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: aggregate.rating,
+          reviewCount: aggregate.count,
+        },
+      }
+    : {}),
+};
+
+const graph = [localBusiness, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/images/favicon.webp" type="image/webp" />
+    <meta name="theme-color" content="#fdfbf7" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={new URL(ogImage, site.url).href} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} is:inline />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

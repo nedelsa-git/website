@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import CurvedSection from "../components/CurvedSection.astro";
+---
+
+<Base title="Page not found" description="That page doesn't exist. Here's the way back to the classes.">
+  <CurvedSection tone="sand">
+    <div class="wrapper">
+      <span class="eyebrow">404</span>
+      <h1>That page has moved out of the kitchen</h1>
+      <p class="lead">
+        The link you followed doesn't exist any more. The classes are all still here.
+      </p>
+      <div class="ctas">
+        <Button href="/classes" variant="primary">See the classes</Button>
+        <Button href="/" variant="ghost">Back to the homepage</Button>
+      </div>
+    </div>
+  </CurvedSection>
+</Base>
+
+<style>
+  .wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding-block: var(--space-8);
+  }
+  .ctas {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin-top: var(--space-2);
+  }
+</style>

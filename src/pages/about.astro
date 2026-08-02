@@ -1,0 +1,135 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import CurvedSection from "../components/CurvedSection.astro";
+import ArchImage from "../components/ArchImage.astro";
+import { site, whatsappLink } from "../data/site";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.founder.name,
+  jobTitle: site.founder.role,
+  worksFor: { "@type": "Organization", name: site.name, url: site.url },
+  url: `${site.url}/about`,
+  sameAs: [site.social.instagram],
+};
+---
+
+<Base
+  title="About Sona Gupta, Founder"
+  description="Sona Gupta is a software engineer turned baker who has trained over fifty home bakers across Delhi and Greater Noida. Her courses end on pricing."
+  schema={schema}
+>
+  <CurvedSection tone="sand" curveBottom>
+    <div class="intro">
+      <div class="intro-copy">
+        <span class="eyebrow">Meet your instructor</span>
+        <h1>{site.founder.name}</h1>
+        <p class="lead">
+          &ldquo;Hey, I am Sona, a software engineer turned baker, tutor and entrepreneur.
+          Let me tell you, baking isn&rsquo;t just a job for me, it&rsquo;s a full-blown
+          love affair.&rdquo;
+        </p>
+      </div>
+      <ArchImage
+        src="/images/hero-sona.webp"
+        alt="Sona standing behind two finished celebration cakes at the Nedelsa studio"
+        loading="eager"
+        class="intro-img"
+      />
+    </div>
+  </CurvedSection>
+
+  <CurvedSection tone="cream">
+    <div class="prose stack">
+      <p>
+        Sona left a career in software to teach baking, and more than fifty home bakers have
+        since trained at her bench. A good number of them now sell what
+        they make.
+      </p>
+      <p>
+        That is the thing the courses are actually built around. Anyone can follow a recipe
+        off the internet. What stops most people turning baking into income is everything
+        that sits either side of the recipe: which flour behaves how, what a ganache ratio
+        does to shelf life, which vendor to buy from, how to package something so it
+        survives a scooter ride, and what to charge for it. The four-week Home-Baker Starter
+        Pack ends on photography, pricing and packaging for exactly that reason.
+      </p>
+      <p>
+        Classes run in small groups or one-to-one. Most of the weekend workshops are fully
+        eggless &mdash; not an egg recipe with a substitution dropped in, but recipes built
+        that way from the start, without premix, artificial colour, flavour or preservatives.
+      </p>
+      <p>
+        &ldquo;Whether you&rsquo;re celebrating a special occasion or just need a
+        pick-me-up treat, I&rsquo;m dedicated to teaching and crafting goodies that are not
+        only beautiful to look at, but also taste like a warm hug from the inside out.
+      </p>
+      <p>
+        When I&rsquo;m not covered in flour (which, let&rsquo;s be honest, is most of the
+        time!), you can probably find me curled up with a good cookbook, dreaming up new
+        flavour combinations and creative designs. I believe that baking is a form of art, a
+        way to spread joy and connect with people through something as simple, and
+        delicious, as a slice of cake.
+      </p>
+      <p>
+        So, join me on this delicious journey. After all, life is too short to not have
+        dessert!&rdquo;
+      </p>
+    </div>
+
+    <div class="cta">
+      <Button href="/classes" variant="primary">See the classes</Button>
+      <Button href={whatsappLink("Hi Sona, I'd like to ask about your classes.")} variant="ghost" external>
+        Message Sona
+      </Button>
+    </div>
+  </CurvedSection>
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+  }
+  .intro-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .intro-copy h1 {
+    font-size: clamp(34px, 6vw, 54px);
+    letter-spacing: -0.02em;
+  }
+  :global(.intro-img) {
+    max-width: 340px;
+    justify-self: end;
+  }
+
+  .prose {
+    gap: var(--space-5);
+  }
+  .prose p {
+    color: var(--soft);
+  }
+
+  .cta {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin-top: var(--space-7);
+  }
+
+  @media (max-width: 800px) {
+    .intro {
+      grid-template-columns: 1fr;
+    }
+    :global(.intro-img) {
+      justify-self: start;
+      max-width: 280px;
+    }
+  }
+</style>

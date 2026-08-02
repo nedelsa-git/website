@@ -16,9 +16,15 @@ interface Props {
   schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description, canonical, ogImage = "/images/og-default.jpg", schema } = Astro.props;
+const { title, description, canonical, ogImage = "/images/og-default.jpg", schema, noindex = false } = Astro.props;
 
-const canonicalUrl = new URL(canonical ?? Astro.url.pathname, site.url).href.replace(/\/$/, "") || site.url;
+// build.format is "file", so Astro.url.pathname arrives as "/about.html" —
+// but Cloudflare Pages serves that at "/about" and 308s the .html form away.
+// Canonicals must point at the URL that actually returns 200, and match the
+// sitemap and the internal links.
+const rawPath = canonical ?? Astro.url.pathname;
+const cleanPath = rawPath.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+const canonicalUrl = new URL(cleanPath, site.url).href.replace(/\/$/, "") || site.url;
 const fullTitle = title.includes(site.shortName) ? title : `${title} | ${site.name}`;
 
 const localBusiness = {
@@ -75,6 +81,7 @@ const graph = [localBusiness, ...(schema ? (Array.isArray(schema) ? schema : [sc
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonicalUrl} />
 
     <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -82,6 +89,9 @@ const graph = [localBusiness, ...(schema ? (Array.isArray(schema) ? schema : [sc
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/images/favicon.webp" type="image/webp" />
+    {/* Safari ignores the WebP icon and Android wants PNG; these cover both. */}
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#fdfbf7" />
 
     <meta property="og:type" content="website" />
@@ -89,6 +99,8 @@ const graph = [localBusiness, ...(schema ? (Array.isArray(schema) ? schema : [sc
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image" content={new URL(ogImage, site.url).href} />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />

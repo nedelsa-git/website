@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Brand from "../components/Brand.astro";
 import Button from "../components/Button.astro";
 import CurvedSection from "../components/CurvedSection.astro";
 import Reviews from "../components/Reviews.astro";
@@ -39,7 +40,7 @@ const schema = {
   <CurvedSection tone="sand" curveBottom>
     <div class="head">
       <span class="eyebrow">Reviews</span>
-      <h1>What students say about Nedelsa</h1>
+      <h1>What students say about <Brand /></h1>
       <p class="lead">
         Every review below is copied word for word from the Google Business Profile,
         including the spelling. Nothing has been edited or written on anyone's behalf.
@@ -59,7 +60,7 @@ const schema = {
         Tell Sona what you want to be able to bake and she will point you at the right
         class.
       </p>
-      <Button href={whatsappLink()} variant="primary" external>Ask about the next batch</Button>
+      <Button href={whatsappLink()} variant="primary" icon="whatsapp" external>Ask about the next batch</Button>
     </div>
   </CurvedSection>
 </Base>

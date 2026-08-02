@@ -6,8 +6,7 @@ dist/
 .astro/
 
 # environment
-.env
-.env.production
+.env*
 *.local
 
 # macOS

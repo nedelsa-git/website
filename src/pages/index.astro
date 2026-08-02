@@ -1,34 +1,56 @@
 ---
 import Base from "../layouts/Base.astro";
+import Brand from "../components/Brand.astro";
 import Button from "../components/Button.astro";
 import CourseCard from "../components/CourseCard.astro";
 import CurvedSection from "../components/CurvedSection.astro";
 import CalloutBand from "../components/CalloutBand.astro";
 import ArchImage from "../components/ArchImage.astro";
+import PhotoWall from "../components/PhotoWall.astro";
 import Reviews from "../components/Reviews.astro";
 import { hasReviews, aggregate } from "../data/reviews";
 import { programmes, workshops } from "../data/courses";
 import { site, locationLine, whatsappLink } from "../data/site";
 
-const eggless = workshops.filter((w) => w.eggless);
-
 // Ported from the three-up block on the current homepage.
 const promises = [
-  { title: "Easy recipes", body: "With step-by-step guidance." },
   {
+    icon: "icon-handson",
     title: "Engaging hands-on classes",
     body: "We cater to all skill levels, from curious beginners to seasoned bakers looking to refine their techniques.",
   },
+  { icon: "icon-easy", title: "Easy recipes", body: "With step-by-step guidance." },
   {
-    title: "Fun baking activities",
-    body: "Exciting baking activities designed to spark creativity and laughter in the kitchen.",
+    icon: "icon-takehome",
+    title: "Take home everything you bake",
+    body: "Fully hands-on: you are at the bench the whole time, not watching a demonstration. Whatever comes out of the oven goes home with you at the end of the class.",
+  },
+];
+
+// Curated courses and flexible timings. Every claim here is a scheduling
+// promise, not inventory — no dates or seat counts are implied.
+const tailoring = [
+  {
+    icon: "icon-recipes",
+    title: "Pick your own recipes",
+    body: "If you only want to learn three things, the course covers those three things. Mix modules from different courses, or bring a list of what you want to be able to bake.",
+  },
+  {
+    icon: "icon-timings",
+    title: "Classes that fit around a job",
+    body: "Evening and weekend batches for working professionals, and daytime slots for mothers while the children are at school. Say what works and Sona will find a slot.",
+  },
+  {
+    icon: "icon-formats",
+    title: "Group, one-to-one or online",
+    body: "Learn in a small group, book Sona to yourself, or join live online from anywhere. Eggless, gluten-free and vegan versions of the recipes on request.",
   },
 ];
 ---
 
 <Base
   title="Baking Classes in Delhi and Greater Noida"
-  description="Hands-on baking classes with Sona Gupta in Central Delhi and Greater Noida. Multi-week programmes for home bakers who want to sell, plus weekend workshops."
+  description="Hands-on baking classes with Sona Gupta in Central Delhi and Greater Noida. Multi-week programmes for home bakers who want to sell, plus short-term courses."
 >
   <!-- ---------- hero ---------- -->
   <CurvedSection tone="sand" curveBottom class="hero-sec">
@@ -37,12 +59,13 @@ const promises = [
         <span class="eyebrow">{locationLine}</span>
         <h1>Learn to bake well enough to sell.</h1>
         <p class="lead">
-          Sona is {site.founder.blurb}. Fifty-plus home bakers have trained at her bench, and
-          the four-week programme finishes with the part most classes skip: photography,
-          pricing and packaging.
+          Whether you want to open a home baking business or simply bake better on a Sunday,
+          there is a <Brand /> course for you. Multi-week programmes take you from your first
+          sponge to taking orders; one and two day courses teach a single thing properly.
+          Every class is fully hands-on, and you carry home everything you bake.
         </p>
         <div class="hero-ctas">
-          <Button href={whatsappLink()} variant="primary" external>Ask about the next batch</Button>
+          <Button href={whatsappLink()} variant="primary" icon="whatsapp" external>Ask about the next batch</Button>
           <Button href="/classes" variant="ghost">See all classes</Button>
         </div>
         <ul class="trust">
@@ -52,13 +75,13 @@ const promises = [
               <span class="num">{aggregate.count}</span> Google reviews
             </li>
           )}
-          <li><b>50+</b> home bakers trained</li>
-          <li><b>Eggless</b> options throughout</li>
+          <li><b>200+</b> home bakers trained</li>
+          <li><b>Eggless, gluten-free and vegan</b> options available</li>
         </ul>
       </div>
       <ArchImage
         src="/images/hero-sona.webp"
-        alt="A Nedelsa student in an apron standing behind two finished celebration cakes at the studio"
+        alt="Sona Gupta standing in front of the Nedelsa logo wall at the studio, beside a table of finished celebration cakes"
         loading="eager"
         class="hero-img"
       />
@@ -71,6 +94,7 @@ const promises = [
       {
         promises.map((p) => (
           <li>
+            <img src={`/images/icons/${p.icon}.webp`} width="160" height="160" alt="" loading="lazy" decoding="async" />
             <h2>{p.title}</h2>
             <p>{p.body}</p>
           </li>
@@ -93,13 +117,13 @@ const promises = [
     </div>
   </CurvedSection>
 
-  <!-- ---------- workshops ---------- -->
+  <!-- ---------- short-term courses ---------- -->
   <CurvedSection tone="cream">
     <div class="sec-head">
-      <span class="eyebrow">Weekend workshops</span>
+      <span class="eyebrow">Short-term courses</span>
       <h2>One and two day masterclasses</h2>
       <p class="lead">
-        A single technique, taught properly, in a weekend. Every workshop covers pricing
+        A single technique, taught properly, in a day or two. Every course covers pricing
         and packaging alongside the recipes.
       </p>
     </div>
@@ -107,35 +131,36 @@ const promises = [
       {workshops.slice(0, 6).map((c) => <CourseCard course={c} />)}
     </div>
     <p class="more">
-      <a href="/classes">All {workshops.length} workshops</a>
+      <a href="/classes">All {workshops.length} short-term courses</a>
     </p>
   </CurvedSection>
 
-  <!-- ---------- eggless ---------- -->
-  <CurvedSection tone="sand">
-    <div class="split">
-      <img
-        src="/images/class-bench.webp"
-        width="1040"
-        height="780"
-        loading="lazy"
-        decoding="async"
-        alt="A student piping muffin batter into a lined tray on the studio bench during a Nedelsa class"
-        class="split-img"
-      />
-      <div class="split-copy">
-        <span class="eyebrow">No compromise</span>
-        <h2>Most of the workshops are 100% eggless</h2>
-        <p>
-          Brownies with proper cracks, tea cakes that stay moist, cookies that hold their
-          shape &mdash; all without eggs, premix, artificial colour, flavour or preservatives.
-          Not a substitution tacked onto an egg recipe, but the recipe built that way.
-        </p>
-        <ul class="pill-list">
-          {eggless.map((c) => <li><a href={`/classes/${c.slug}`}>{c.title}</a></li>)}
-        </ul>
-      </div>
+  <!-- ---------- built around you ---------- -->
+  <CurvedSection tone="biscuit">
+    <div class="sec-head">
+      <span class="eyebrow">Built around you</span>
+      <h2>Your course, your timings</h2>
+      <p class="lead">
+        Nothing here is fixed. Tell Sona what you want to learn and when you can actually
+        get to the bench, and the course is put together around that.
+      </p>
     </div>
+    <ul class="tailor">
+      {
+        tailoring.map((t) => (
+          <li>
+            <img src={`/images/icons/${t.icon}.webp`} width="160" height="160" alt="" loading="lazy" decoding="async" />
+            <h3>{t.title}</h3>
+            <p>{t.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="more">
+      <a href={whatsappLink("Hi Sona, I'd like a course built around what I want to learn and my timings.")} rel="noopener noreferrer" target="_blank">
+        Tell Sona what you need
+      </a>
+    </p>
   </CurvedSection>
 
   <!-- ---------- reviews (renders only when reviews.ts is populated) ---------- -->
@@ -165,28 +190,41 @@ const promises = [
         <Button href="/about" variant="ghost">Read Sona&rsquo;s story</Button>
       </div>
       <ArchImage
-        src="/images/cake-wall.webp"
-        alt="A finished cake topped with fresh flowers, photographed in front of the Nedelsa logo wall"
-        width={800}
-        height={600}
+        src="/images/instructor-sona.webp"
+        alt="Sona Gupta smiling beside a table of cakes she has baked at the studio"
+        width={880}
+        height={1120}
       />
     </div>
+  </CurvedSection>
+
+  <!-- ---------- photo wall ---------- -->
+  <CurvedSection tone="cream">
+    <div class="sec-head">
+      <span class="eyebrow">Inside the studio</span>
+      <h2>Classes in action</h2>
+      <p class="lead">
+        Real batches, real benches. Every photograph here was taken during a class,
+        by the people who took it.
+      </p>
+    </div>
+    <PhotoWall />
   </CurvedSection>
 
   <!-- ---------- callout ---------- -->
   <CurvedSection tone="cream">
     <CalloutBand
       title="Not sure which class to start with?"
-      subtitle="Send Sona a message and describe what you want to be able to bake. She will tell you where to start, even if the answer is a workshop rather than a programme."
+      subtitle="Send Sona a message and describe what you want to be able to bake. She will tell you where to start, even if the answer is a one-day course rather than a programme."
     >
-      <Button href={whatsappLink("Hi Sona, I'm not sure which class to start with.")} variant="ghost" external class="band-cta">
+      <Button href={whatsappLink("Hi Sona, I'm not sure which class to start with.")} variant="ghost" icon="whatsapp" external class="band-cta">
         Message on WhatsApp
       </Button>
     </CalloutBand>
 
     <p class="community">
       Already know you want in? <a href={site.social.whatsappCommunity} rel="noopener noreferrer" target="_blank">
-        Join the Nedelsa WhatsApp community</a> &mdash; new batch dates are announced there first.
+        Join the <Brand /> WhatsApp community</a> &mdash; new batch dates are announced there first.
     </p>
   </CurvedSection>
 </Base>
@@ -256,10 +294,46 @@ const promises = [
     padding-top: var(--space-4);
     border-top: 2px solid var(--crust);
   }
+  .promises img {
+    /* Decorative: the heading below says it. */
+    width: 62px;
+    height: 62px;
+    margin-bottom: var(--space-1);
+  }
   .promises h2 {
     font-size: 21px;
   }
   .promises p {
+    color: var(--soft);
+    font-size: 15px;
+  }
+
+  .tailor {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-5);
+    list-style: none;
+    padding: 0;
+  }
+  .tailor li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+  }
+  .tailor img {
+    /* Decorative: the heading beside it already says this. */
+    width: 56px;
+    height: 56px;
+    margin-bottom: var(--space-1);
+  }
+  .tailor h3 {
+    font-size: 19px;
+  }
+  .tailor p {
     color: var(--soft);
     font-size: 15px;
   }
@@ -301,32 +375,7 @@ const promises = [
     align-items: flex-start;
     gap: var(--space-4);
   }
-  .split-img {
-    border-radius: var(--radius-lg);
-    width: 100%;
-    height: auto;
-  }
 
-  .pill-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    list-style: none;
-    padding: 0;
-  }
-  .pill-list a {
-    display: inline-block;
-    background: var(--olive-tint);
-    color: var(--olive-deep);
-    border-radius: var(--radius-pill);
-    padding: 6px 14px;
-    font-size: 13.5px;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .pill-list a:hover {
-    background: var(--crust);
-  }
 
   :global(.band-cta) {
     background: #fff !important;

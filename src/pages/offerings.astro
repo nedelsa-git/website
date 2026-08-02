@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Brand from "../components/Brand.astro";
 import Button from "../components/Button.astro";
 import CurvedSection from "../components/CurvedSection.astro";
 import { whatsappLink } from "../data/site";
@@ -61,7 +62,7 @@ const offerings = [
   <CurvedSection tone="sand" curveBottom>
     <div class="head">
       <span class="eyebrow">Offerings</span>
-      <h1>Everything Nedelsa does beyond the classroom</h1>
+      <h1>Everything <Brand /> does beyond the classroom</h1>
       <p class="lead">
         Cakes, corporate activities, dessert tables and hampers &mdash; made in the same
         kitchen, by the person who teaches the classes.
@@ -95,7 +96,7 @@ const offerings = [
 
     <div class="ask">
       <p class="lead">Tell Sona what the occasion is and roughly how many people.</p>
-      <Button href={whatsappLink("Hi Sona, I'd like to ask about an order.")} variant="primary" external>
+      <Button href={whatsappLink("Hi Sona, I'd like to ask about an order.")} variant="primary" icon="whatsapp" external>
         Ask about an order
       </Button>
     </div>

@@ -21,17 +21,40 @@ const seatLabel = !hasSeats
     : low
       ? `${seats} seats left`
       : `${seats} seats`;
+const showBadge = course.kind === "programme" && Boolean(course.image);
 const cta = `Hi Sona, I'd like to know about the next ${course.title} batch.`;
 ---
 
 <article class:list={["card", soldOut && "card--full"]}>
+  {
+    course.image && (
+      <div class="media">
+        <img
+          src={course.image}
+          width="1200"
+          height="675"
+          loading="lazy"
+          decoding="async"
+          alt={`Sona at the Nedelsa studio, ${course.title}`}
+        />
+        {/* The artwork leaves its left side empty for exactly this. The
+            heading lives here rather than below so the title is not printed
+            twice on the same card. */}
+        <h3 class="media-title">
+          <a href={`/classes/${course.slug}`}>{course.title}</a>
+        </h3>
+        {showBadge && <span class="media-badge">{course.duration}</span>}
+      </div>
+    )
+  }
   <div class="head">
     <span class="eyebrow">
-      {course.kind === "programme" ? "Programme" : "Weekend workshop"}
+      {course.kind === "programme" ? "Programme" : "Short-term course"}
     </span>
-    <h3><a href={`/classes/${course.slug}`}>{course.title}</a></h3>
+    {!course.image && <h3><a href={`/classes/${course.slug}`}>{course.title}</a></h3>}
     <p class="meta">
-      {course.duration}
+      {/* Programmes show their length on the art instead, so it is not repeated. */}
+      {!showBadge && course.duration}
       {course.eggless && <> &middot; <span class="egg">100% eggless</span></>}
     </p>
     <p class="blurb small">{course.blurb}</p>
@@ -46,11 +69,11 @@ const cta = `Hi Sona, I'd like to know about the next ${course.title} batch.`;
 
   {
     soldOut ? (
-      <Button href={whatsappLink(`Hi Sona, please add me to the waitlist for ${course.title}.`)} variant="ghost" external>
+      <Button href={whatsappLink(`Hi Sona, please add me to the waitlist for ${course.title}.`)} variant="ghost" icon="whatsapp" external>
         Join the waitlist
       </Button>
     ) : (
-      <Button href={whatsappLink(cta)} variant="primary" external>
+      <Button href={whatsappLink(cta)} variant="primary" icon="whatsapp" external>
         Ask about the next batch
       </Button>
     )
@@ -71,6 +94,71 @@ const cta = `Hi Sona, I'd like to know about the next ${course.title} batch.`;
   }
   .card--full {
     opacity: 0.72;
+  }
+
+  /* Card artwork. The generated image deliberately keeps its left 55% clear,
+     so the title sits there as real text rather than being baked in. */
+  .media {
+    /* Titles size against the CARD, not the viewport: the same component
+       renders 2-up and 3-up, and a vw-based clamp overran the reserved area
+       in the narrow case and collided with her shoulder. */
+    container-type: inline-size;
+    position: relative;
+    display: block;
+    margin: calc(var(--space-5) * -1) calc(var(--space-5) * -1) 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    overflow: hidden;
+    text-decoration: none;
+  }
+  .media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .media-title {
+    margin: 0;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 50%;
+    display: flex;
+    align-items: center;
+    padding: var(--space-4) 0 var(--space-7) var(--space-5);
+    font-family: var(--font-display);
+    font-variation-settings: var(--display-axes);
+    font-weight: 700;
+    font-size: clamp(14px, 7cqw, 26px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 1px 10px rgb(0 0 0 / 0.28);
+  }
+  /* Programmes carry their length on the art. Rendered here rather than baked
+     into the image so it stays crisp and cannot collide with a long title. */
+  .media-badge {
+    position: absolute;
+    left: var(--space-5);
+    bottom: var(--space-4);
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #fff;
+    border: 1.5px solid rgb(255 255 255 / 0.5);
+    border-radius: var(--radius-pill);
+    padding: 5px 13px;
+  }
+  .media-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .media-title a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
   }
 
   .head {

@@ -15,9 +15,10 @@ const nav = [
 <header class="site-header">
   <div class="wrap bar">
     <a href="/" class="brand" aria-label={`${site.name} home`}>
-      <img src="/images/logo-mark-sm.webp" width="52" height="52" alt="" />
+      {/* The mark already carries the name, so it is not set again as text. */}
+      <img src="/images/logo-mark.webp" width="72" height="72" alt="" />
       <span class="brand-text">
-        <span class="brand-name">Nedelsa</span>
+        <span class="brand-by">by Sona</span>
         <span class="brand-sub">{locationLine}</span>
       </span>
     </a>
@@ -36,7 +37,7 @@ const nav = [
       </ul>
     </nav>
 
-    <Button href={whatsappLink()} variant="primary" external>Ask about a class</Button>
+    <Button href={whatsappLink()} variant="primary" icon="whatsapp" external>Ask about a class</Button>
   </div>
 </header>
 
@@ -52,7 +53,7 @@ const nav = [
     display: flex;
     align-items: center;
     gap: var(--space-5);
-    min-height: 76px;
+    min-height: 92px;
     flex-wrap: wrap;
     padding-block: var(--space-3);
   }
@@ -71,17 +72,22 @@ const nav = [
   .brand-text {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     line-height: 1.2;
   }
-  .brand-name {
+  .brand-by {
     font-family: var(--font-display);
     font-variation-settings: var(--display-axes);
-    font-weight: 600;
-    font-size: 21px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--olive-deep);
   }
   .brand-sub {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--soft);
+    margin-top: 3px;
   }
 
   nav ul {

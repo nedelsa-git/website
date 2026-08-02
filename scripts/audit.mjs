@@ -26,10 +26,10 @@ const fail = (m) => { console.log(`  FAIL  ${m}`); failures++; };
 const warn = (m) => console.log(`  warn  ${m}`);
 const ok = (m) => console.log(`  ok    ${m}`);
 
-function walk(dir) {
+function walk(dir, match = /\.html$/) {
   return readdirSync(dir).flatMap((f) => {
     const p = join(dir, f);
-    return statSync(p).isDirectory() ? walk(p) : p.endsWith(".html") ? [p] : [];
+    return statSync(p).isDirectory() ? walk(p, match) : match.test(p) ? [p] : [];
   });
 }
 
@@ -56,6 +56,10 @@ for (const p of pages) {
   else if (desc.length > 160) fail(`${rel}: description ${desc.length} chars (max 160)`);
 
   if (!canonical) fail(`${rel}: no canonical`);
+  // build.format:"file" leaks ".html" into Astro.url.pathname, and Cloudflare
+  // 308s that form away — a canonical pointing at a redirect contradicts the
+  // sitemap. Base.astro strips it; this stops it coming back.
+  else if (/\.html($|\?)/.test(canonical)) fail(`${rel}: canonical points at a redirect (${canonical})`);
 
   for (const block of h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) {
     try {
@@ -95,6 +99,31 @@ if (!existsSync(redirects)) {
   const missing = legacy.filter((u) => !rules.some((r) => r.split(/\s+/)[0] === u));
   if (missing.length) fail(`legacy URLs with no redirect: ${missing.join(", ")}`);
   else ok(`${rules.length} rules, all ${legacy.length} legacy URLs covered`);
+}
+
+// ---------------------------------------------------------------- images
+// Published photographs must carry pixels only. Camera and phone originals
+// embed GPS coordinates, serial numbers and timestamps; brand/build_photos.py
+// strips all of it, and this is the check that keeps it stripped.
+console.log("\n== image metadata and weight ==");
+{
+  const imgs = walk(join(DIST, "images"), /\.(webp|jpe?g|png|avif)$/i);
+  const dirty = [];
+  let heaviest = { name: "", kb: 0 };
+  for (const p of imgs) {
+    const buf = readFileSync(p);
+    const kb = buf.length / 1024;
+    if (kb > heaviest.kb) heaviest = { name: relative(DIST, p), kb };
+    // EXIF/XMP markers survive re-encoding, so scan the bytes rather than
+    // trusting the encoder to have dropped them.
+    const head = buf.subarray(0, Math.min(buf.length, 65536)).toString("latin1");
+    const marks = ["Exif\0", "http://ns.adobe.com/xap", "GPS", "ICC_PROFILE"]
+      .filter((m) => head.includes(m));
+    if (marks.length) dirty.push(`${relative(DIST, p)} (${marks.join(", ")})`);
+    if (kb > 300) fail(`${relative(DIST, p)} is ${Math.round(kb)} KB — over the 300 KB ceiling`);
+  }
+  if (dirty.length) fail(`metadata not stripped: ${dirty.join("; ")}`);
+  else ok(`${imgs.length} images: no EXIF, XMP, GPS or ICC; largest ${heaviest.name} at ${Math.round(heaviest.kb)} KB`);
 }
 
 // ---------------------------------------------------------------- layout

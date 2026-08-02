@@ -1,0 +1,32 @@
+---
+// The brand name set as the wordmark: Sacramento, lowercase, matching the
+// logo. Used for every visible mention of the name in prose.
+//
+// Deliberately NOT used in: alt text, meta descriptions, JSON-LD, page titles
+// or the WhatsApp prefill — those are plain strings, never rendered as type.
+// Also never used inside a review; review text is quoted verbatim.
+---
+
+<span class="brand-word">nedelsa</span>
+
+<style>
+  .brand-word {
+    font-family: var(--font-script);
+    font-weight: 400;
+    /* Sacramento has a small x-height, so it needs to run larger than the
+       surrounding face to hold the same optical weight. The nudge puts it
+       back on the baseline afterwards. */
+    font-size: 1.6em;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    /* inline-block keeps a parent link's underline from being drawn straight
+       through the script's descenders. */
+    display: inline-block;
+    vertical-align: baseline;
+    text-decoration: none;
+    /* Inherits colour on purpose: in body copy a terracotta word reads as a
+       link. The face alone is enough to mark it. */
+    color: inherit;
+    white-space: nowrap;
+  }
+</style>

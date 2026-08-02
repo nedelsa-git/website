@@ -58,11 +58,22 @@ const schema = {
 };
 
 const enquiry = `Hi Sona, I'd like to know about the next ${course.title} batch.`;
+
+// A hard slice(0, 155) cut two of these mid-word ("...a finished celebr"). Trim
+// on a word boundary instead, and append the cities — the short summaries name
+// no location at all, and local search is where the traffic comes from.
+const metaSuffix = ` A ${course.duration} hands-on class in Central Delhi and Greater Noida, or live online.`;
+const metaRoom = 158 - metaSuffix.length;
+const metaBase =
+  course.summary.length <= metaRoom
+    ? course.summary
+    : course.summary.slice(0, course.summary.lastIndexOf(" ", metaRoom)).replace(/[.,;]$/, "") + "\u2026";
+const metaDescription = metaBase + metaSuffix;
 ---
 
 <Base
   title={`${course.title} (${course.duration})`}
-  description={course.summary.slice(0, 155)}
+  description={metaDescription}
   schema={schema}
 >
   <CurvedSection tone="sand" curveBottom>
@@ -70,10 +81,10 @@ const enquiry = `Hi Sona, I'd like to know about the next ${course.title} batch.
       <a href="/classes">Classes</a> <span aria-hidden="true">&rsaquo;</span>
       <span>{course.title}</span>
     </nav>
-    <div class="top">
+    <div class:list={["top", course.image && "top--media"]}>
       <div class="top-copy">
         <span class="eyebrow">
-          {course.kind === "programme" ? "Programme" : "Weekend workshop"}
+          {course.kind === "programme" ? "Programme" : "Short-term course"}
           {course.eggless && " · 100% eggless"}
         </span>
         <h1>{course.title}</h1>
@@ -84,10 +95,23 @@ const enquiry = `Hi Sona, I'd like to know about the next ${course.title} batch.
           <div><dt>Format</dt><dd>Group or one-to-one</dd></div>
           <div><dt>Where</dt><dd>{locationLine}</dd></div>
         </dl>
-        <Button href={whatsappLink(enquiry)} variant="primary" external>
+        <Button href={whatsappLink(enquiry)} variant="primary" icon="whatsapp" external>
           Ask about the next batch
         </Button>
       </div>
+      {
+        course.image && (
+          <img
+            src={course.image}
+            width="1200"
+            height="675"
+            loading="eager"
+            decoding="async"
+            alt={`${course.title} with Sona at the Nedelsa studio`}
+            class="banner"
+          />
+        )
+      }
     </div>
   </CurvedSection>
 
@@ -127,7 +151,7 @@ const enquiry = `Hi Sona, I'd like to know about the next ${course.title} batch.
             Dates are set batch by batch. Message Sona and she will tell you when the next
             one runs.
           </p>
-          <Button href={whatsappLink(enquiry)} variant="primary" external>Ask about dates</Button>
+          <Button href={whatsappLink(enquiry)} variant="primary" icon="whatsapp" external>Ask about dates</Button>
         </div>
       </aside>
     </div>
@@ -137,7 +161,7 @@ const enquiry = `Hi Sona, I'd like to know about the next ${course.title} batch.
     related.length > 0 && (
       <CurvedSection tone="sand">
         <h2 class="rel-head">
-          {course.kind === "programme" ? "The other programme" : "Other workshops"}
+          {course.kind === "programme" ? "The other programme" : "Other short-term courses"}
         </h2>
         <div class="grid">
           {related.map((c) => (
@@ -157,6 +181,35 @@ const enquiry = `Hi Sona, I'd like to know about the next ${course.title} batch.
   }
   .crumbs a {
     color: var(--soft);
+  }
+
+  .top {
+    display: grid;
+    gap: clamp(24px, 4vw, 52px);
+    align-items: center;
+  }
+  .top--media {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+  /* The card art keeps its left side empty for a title overlay. There is a
+     real <h1> beside it here, so crop that empty field away. */
+  .banner {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: 100% center;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+  @media (max-width: 820px) {
+    .top--media {
+      grid-template-columns: 1fr;
+    }
+    .banner {
+      aspect-ratio: 16 / 9;
+      object-position: center;
+    }
   }
 
   .top-copy {

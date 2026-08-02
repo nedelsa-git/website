@@ -1,0 +1,65 @@
+---
+// Mosaic of class photographs. Nine tiles: one large, eight square.
+// Sources and sizes are produced by brand/build_photos.py — the `w`/`h` here
+// must match what that script writes, so the browser reserves the right box
+// and the wall does not shift as it loads.
+import { wallPhotos } from "../data/photos";
+---
+
+<ul class="wall">
+  {
+    wallPhotos.map((p, i) => (
+      <li class:list={["tile", i === 0 && "tile--lead"]}>
+        <img
+          src={p.src}
+          width={p.w}
+          height={p.h}
+          alt={p.alt}
+          loading="lazy"
+          decoding="async"
+        />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-3);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .tile {
+    /* Every tile is square; the lead tile is two of them across and down, so
+       the grid stays on a single module and nothing has to be measured. */
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--biscuit);
+  }
+  .tile--lead {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (max-width: 900px) {
+    .wall {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 620px) {
+    .wall {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-2);
+    }
+  }
+</style>

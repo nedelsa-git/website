@@ -3,19 +3,23 @@
 // on 2026-07-30. Typos in the source have been corrected; wording has not
 // been rewritten — porting content unchanged is what protects the rankings.
 //
-// PRICES: the site has never published a per-course price. The bands come
-// from the growth roadmap (short workshops Rs 4,000-10,000; multi-week
-// programmes Rs 36,000 + GST). Every `price` below is NEEDS CONFIRMATION.
+// PRICES: displayed as a single all-in number — no "+ GST" anywhere, by
+// instruction 2026-08-02. The Beginner Baking Course fee (Rs 27,000) is
+// confirmed. The rest are still NEEDS CONFIRMATION and the seven short-term
+// courses render "Ask for pricing" until real numbers arrive.
 
 export type Course = {
   slug: string;
   title: string;
   kind: "programme" | "workshop";
   duration: string;
-  /** Rupees, excluding GST. null renders as "Ask for pricing". */
+  /** Rupees, all in. null renders as "Ask for pricing". */
   price: number | null;
   priceConfirmed: boolean;
   eggless: boolean;
+  /** Card/banner artwork under public/images/cards/. Undefined renders no
+      media block, so a course without art degrades to the plain card. */
+  image?: string;
   summary: string;
   /** Short line for cards and search results. */
   blurb: string;
@@ -26,11 +30,12 @@ export type Course = {
 export const courses: Course[] = [
   {
     slug: "beginner-baking-course",
+    image: "/images/cards/beginner-baking-course.webp",
     title: "Beginner Baking Course",
     kind: "programme",
     duration: "3 weeks",
-    price: 36000,
-    priceConfirmed: false,
+    price: 27000,
+    priceConfirmed: true,
     eggless: false,
     summary:
       "Your first step into baking. Whether you are a complete novice or brushing up on the basics, this course takes you from theory through to a finished celebration cake.",
@@ -94,6 +99,7 @@ export const courses: Course[] = [
 
   {
     slug: "home-baker-starter-pack",
+    image: "/images/cards/home-baker-starter-pack.webp",
     title: "Home-Baker Starter Pack",
     kind: "programme",
     duration: "4 weeks",
@@ -190,6 +196,7 @@ export const courses: Course[] = [
 
   {
     slug: "doughnuts-masterclass",
+    image: "/images/cards/doughnuts-masterclass.webp",
     title: "Doughnuts Masterclass",
     kind: "workshop",
     duration: "1 day",
@@ -229,6 +236,7 @@ export const courses: Course[] = [
 
   {
     slug: "cupcake-masterclass",
+    image: "/images/cards/cupcake-masterclass.webp",
     title: "Cupcake Masterclass",
     kind: "workshop",
     duration: "2 days",
@@ -265,6 +273,7 @@ export const courses: Course[] = [
 
   {
     slug: "all-about-breads",
+    image: "/images/cards/all-about-breads.webp",
     title: "All About Breads",
     kind: "workshop",
     duration: "2 days",
@@ -304,6 +313,7 @@ export const courses: Course[] = [
 
   {
     slug: "eggless-brownies",
+    image: "/images/cards/eggless-brownies.webp",
     title: "All About Eggless Brownies",
     kind: "workshop",
     duration: "1 day",
@@ -347,6 +357,7 @@ export const courses: Course[] = [
 
   {
     slug: "eggless-tea-cakes",
+    image: "/images/cards/eggless-tea-cakes.webp",
     title: "Eggless Tea Cake Class",
     kind: "workshop",
     duration: "2 days",
@@ -388,6 +399,7 @@ export const courses: Course[] = [
 
   {
     slug: "eggless-muffins",
+    image: "/images/cards/eggless-muffins.webp",
     title: "Eggless Muffin Class",
     kind: "workshop",
     duration: "2 days",
@@ -422,10 +434,16 @@ export const courses: Course[] = [
         ],
       },
     ],
+    outcomes: [
+      "Bake moist muffins without artificial colour, flavour or preservatives",
+      "Interchange any of these recipes as needed",
+      "Have in-depth knowledge about muffins",
+    ],
   },
 
   {
     slug: "eggless-cookies-masterclass",
+    image: "/images/cards/eggless-cookies-masterclass.webp",
     title: "Eggless Cookies Masterclass",
     kind: "workshop",
     duration: "2 days",
@@ -433,7 +451,7 @@ export const courses: Course[] = [
     priceConfirmed: false,
     eggless: true,
     summary:
-      "Seven homemade artisanal cookies. Sona's best-selling recipes, taught from scratch without premix.",
+      "Seven homemade artisanal cookies. Sona's best-selling recipes, taught from scratch without premix — the only cookie course you will ever need.",
     blurb: "Seven artisanal cookies, including bulk technique.",
     modules: [
       {
@@ -460,7 +478,11 @@ export const courses: Course[] = [
         ],
       },
     ],
-    outcomes: ["Bake homemade cookies like a pro", "Make cookies in bulk"],
+    outcomes: [
+      "Bake homemade cookies like a pro",
+      "Interchange any of these recipes as needed",
+      "Make cookies in bulk",
+    ],
   },
 ];
 
@@ -469,5 +491,5 @@ export const workshops = courses.filter((c) => c.kind === "workshop");
 
 export function formatPrice(c: Course): string {
   if (c.price === null) return "Ask for pricing";
-  return `₹${c.price.toLocaleString("en-IN")} + GST`;
+  return `₹${c.price.toLocaleString("en-IN")}`;
 }

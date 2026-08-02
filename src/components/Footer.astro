@@ -1,4 +1,6 @@
 ---
+import Brand from "./Brand.astro";
+import Icon from "./Icon.astro";
 import { site, publishedLocations, locationLine, whatsappLink } from "../data/site";
 import { programmes, workshops } from "../data/courses";
 const year = new Date().getFullYear();
@@ -7,14 +9,29 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="wrap grid">
     <div class="col brandcol">
-      <img src="/images/logo-mark-sm.webp" width="60" height="60" alt="" />
+      <span class="brand-lockup">
+        {/* Same lockup as the header: the mark carries the name. */}
+        <img src="/images/logo-mark.webp" width="72" height="72" alt="" />
+        <span class="brand-text">
+          <span class="brand-by">by Sona</span>
+        </span>
+      </span>
       <p class="small">
         Hands-on baking classes with {site.founder.name}. Small batches, real technique, and
         recipes you can repeat at home the same evening.
       </p>
-      <a href={site.social.instagram} rel="noopener noreferrer" target="_blank" class="small">
-        Instagram {site.social.instagramHandle}
-      </a>
+      <ul class="socials">
+        <li>
+          <a href={site.social.instagram} rel="me noopener noreferrer" target="_blank">
+            <Icon name="instagram" /> {site.social.instagramHandle}
+          </a>
+        </li>
+        <li>
+          <a href={whatsappLink()} rel="noopener noreferrer" target="_blank">
+            <Icon name="whatsapp" /> WhatsApp us
+          </a>
+        </li>
+      </ul>
     </div>
 
     <div class="col">
@@ -25,7 +42,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="col">
-      <h2>Workshops</h2>
+      <h2>Short-term courses</h2>
       <ul>
         {workshops.slice(0, 5).map((c) => <li><a href={`/classes/${c.slug}`}>{c.title}</a></li>)}
         <li><a href="/classes">All classes</a></li>
@@ -35,7 +52,7 @@ const year = new Date().getFullYear();
     <div class="col">
       <h2>Visit</h2>
       <ul>
-        {publishedLocations.map((l) => <li>{l.name}, {l.region}</li>)}
+        {publishedLocations.map((l) => <li>{l.name.includes(l.region) ? l.name : `${l.name}, ${l.region}`}</li>)}
         <li><a href={`tel:${site.contact.phone}`}>{site.contact.phoneDisplay}</a></li>
         <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
         <li><a href={whatsappLink()} rel="noopener noreferrer" target="_blank">WhatsApp</a></li>
@@ -49,7 +66,7 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="wrap base">
-    <p class="meta">&copy; {year} {site.name}</p>
+    <p class="meta">&copy; {year} <Brand /> by Sona</p>
     <p class="meta">{locationLine}</p>
   </div>
 </footer>
@@ -70,8 +87,48 @@ const year = new Date().getFullYear();
     flex-direction: column;
     gap: var(--space-3);
   }
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
   .brandcol img {
     border-radius: 50%;
+  }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.2;
+  }
+  .brand-by {
+    font-family: var(--font-display);
+    font-variation-settings: var(--display-axes);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--olive-deep);
+  }
+
+  .socials {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: 14.5px;
+  }
+  .socials a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .socials a:hover {
+    text-decoration: underline;
   }
   .col h2 {
     font-family: var(--font-body);

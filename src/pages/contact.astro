@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Button from "../components/Button.astro";
+import Icon from "../components/Icon.astro";
 import CurvedSection from "../components/CurvedSection.astro";
 import { site, publishedLocations, whatsappLink } from "../data/site";
 ---
@@ -15,10 +16,10 @@ import { site, publishedLocations, whatsappLink } from "../data/site";
       <h1>Tell Sona what you want to be able to bake</h1>
       <p class="lead">
         WhatsApp is the fastest way to reach her. Say roughly where you are starting from and
-        she will point you at the right class, even if that is a one-day workshop rather than
+        she will point you at the right class, even if that is a one-day course rather than
         a programme.
       </p>
-      <Button href={whatsappLink()} variant="primary" external>Message on WhatsApp</Button>
+      <Button href={whatsappLink()} variant="primary" icon="whatsapp" external>Message on WhatsApp</Button>
     </div>
   </CurvedSection>
 
@@ -29,7 +30,12 @@ import { site, publishedLocations, whatsappLink } from "../data/site";
         <dl>
           <div>
             <dt>WhatsApp and phone</dt>
-            <dd><a href={`tel:${site.contact.phone}`}>{site.contact.phoneDisplay}</a></dd>
+            <dd>
+              <a href={`tel:${site.contact.phone}`}>{site.contact.phoneDisplay}</a>
+              <a href={whatsappLink()} rel="noopener noreferrer" target="_blank" class="social">
+                <Icon name="whatsapp" /> Chat on WhatsApp
+              </a>
+            </dd>
           </div>
           <div>
             <dt>Email</dt>
@@ -38,8 +44,8 @@ import { site, publishedLocations, whatsappLink } from "../data/site";
           <div>
             <dt>Instagram</dt>
             <dd>
-              <a href={site.social.instagram} rel="noopener noreferrer" target="_blank">
-                {site.social.instagramHandle}
+              <a href={site.social.instagram} rel="me noopener noreferrer" target="_blank" class="social">
+                <Icon name="instagram" /> {site.social.instagramHandle}
               </a>
             </dd>
           </div>
@@ -53,7 +59,7 @@ import { site, publishedLocations, whatsappLink } from "../data/site";
             publishedLocations.map((l) => (
               <div>
                 <dt>{l.name}</dt>
-                <dd>{l.streetAddress ?? l.region}</dd>
+                <dd>{l.streetAddress ?? "Message on WhatsApp for the address and directions."}</dd>
               </div>
             ))
           }
@@ -68,6 +74,15 @@ import { site, publishedLocations, whatsappLink } from "../data/site";
 </Base>
 
 <style>
+  .social {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  dd .social {
+    margin-top: var(--space-2);
+  }
+
   .head {
     display: flex;
     flex-direction: column;

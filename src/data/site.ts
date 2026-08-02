@@ -46,7 +46,9 @@ export const site = {
     {
       id: "delhi",
       name: "Central Delhi",
-      region: "Lajpat Nagar area",
+      // `region` is the schema.org addressRegion (the state), not a display
+      // label. Anything narrower than the city is deliberately not published.
+      region: "Delhi",
       published: true,
       // NEEDS: this studio is not on the Google Business Profile yet. Add the
       // street address here AND create a second GBP listing for it — the Delhi

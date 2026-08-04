@@ -34,10 +34,14 @@ const nav = [
             </li>
           ))
         }
+        {/* Part of the same wrapping list as the links so it flows next to
+            "Contact" instead of dropping onto its own full-width row when
+            the nav wraps on narrow screens. */}
+        <li class="nav-cta">
+          <Button href={whatsappLink()} variant="primary" icon="whatsapp" external>Ask about a class</Button>
+        </li>
       </ul>
     </nav>
-
-    <Button href={whatsappLink()} variant="primary" icon="whatsapp" external>Ask about a class</Button>
   </div>
 </header>
 
@@ -92,11 +96,15 @@ const nav = [
 
   nav ul {
     display: flex;
+    align-items: center;
     gap: var(--space-5);
     list-style: none;
     padding: 0;
     margin: 0;
     flex-wrap: wrap;
+  }
+  .nav-cta {
+    margin-inline-start: var(--space-2);
   }
   nav a {
     color: var(--ink);

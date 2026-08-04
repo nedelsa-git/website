@@ -4,6 +4,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { site, publishedLocations } from "../data/site";
 import { aggregate } from "../data/reviews";
+import { PUBLIC_UMAMI_SCRIPT_URL, PUBLIC_UMAMI_WEBSITE_ID } from "astro:env/client";
 
 interface Props {
   /** Under 60 characters. The site name is appended automatically. */
@@ -113,6 +114,12 @@ const graph = [localBusiness, ...(schema ? (Array.isArray(schema) ? schema : [sc
 
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script type="application/ld+json" set:html={JSON.stringify(graph)} is:inline />
+
+    {
+      PUBLIC_UMAMI_SCRIPT_URL && PUBLIC_UMAMI_WEBSITE_ID && (
+        <script is:inline defer src={PUBLIC_UMAMI_SCRIPT_URL} data-website-id={PUBLIC_UMAMI_WEBSITE_ID} data-domains="nedelsa.co" />
+      )
+    }
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

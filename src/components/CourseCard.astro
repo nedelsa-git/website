@@ -69,11 +69,25 @@ const cta = `Hi Sona, I'd like to know about the next ${course.title} batch.`;
 
   {
     soldOut ? (
-      <Button href={whatsappLink(`Hi Sona, please add me to the waitlist for ${course.title}.`)} variant="ghost" icon="whatsapp" external>
+      <Button
+        href={whatsappLink(`Hi Sona, please add me to the waitlist for ${course.title}.`)}
+        variant="ghost"
+        icon="whatsapp"
+        external
+        event="course-waitlist"
+        data-umami-event-course={course.slug}
+      >
         Join the waitlist
       </Button>
     ) : (
-      <Button href={whatsappLink(cta)} variant="primary" icon="whatsapp" external>
+      <Button
+        href={whatsappLink(cta)}
+        variant="primary"
+        icon="whatsapp"
+        external
+        event="course-book"
+        data-umami-event-course={course.slug}
+      >
         Ask about the next batch
       </Button>
     )

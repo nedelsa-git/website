@@ -65,8 +65,8 @@ const tailoring = [
           Every class is fully hands-on, and you carry home everything you bake.
         </p>
         <div class="hero-ctas">
-          <Button href={whatsappLink()} variant="primary" icon="whatsapp" external>Ask about the next batch</Button>
-          <Button href="/classes" variant="ghost">See all classes</Button>
+          <Button href={whatsappLink()} variant="primary" icon="whatsapp" external event="hero-cta">Ask about the next batch</Button>
+          <Button href="/classes" variant="ghost" event="hero-see-classes">See all classes</Button>
         </div>
         <ul class="trust">
           {aggregate && (
@@ -157,7 +157,12 @@ const tailoring = [
       }
     </ul>
     <p class="more">
-      <a href={whatsappLink("Hi Sona, I'd like a course built around what I want to learn and my timings.")} rel="noopener noreferrer" target="_blank">
+      <a
+        href={whatsappLink("Hi Sona, I'd like a course built around what I want to learn and my timings.")}
+        rel="noopener noreferrer"
+        target="_blank"
+        data-umami-event="custom-course-cta"
+      >
         Tell Sona what you need
       </a>
     </p>
@@ -217,7 +222,7 @@ const tailoring = [
       title="Not sure which class to start with?"
       subtitle="Send Sona a message and describe what you want to be able to bake. She will tell you where to start, even if the answer is a one-day course rather than a programme."
     >
-      <Button href={whatsappLink("Hi Sona, I'm not sure which class to start with.")} variant="ghost" icon="whatsapp" external class="band-cta">
+      <Button href={whatsappLink("Hi Sona, I'm not sure which class to start with.")} variant="ghost" icon="whatsapp" external class="band-cta" event="not-sure-cta">
         Message on WhatsApp
       </Button>
     </CalloutBand>

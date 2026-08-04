@@ -27,7 +27,7 @@ const year = new Date().getFullYear();
           </a>
         </li>
         <li>
-          <a href={whatsappLink()} rel="noopener noreferrer" target="_blank">
+          <a href={whatsappLink()} rel="noopener noreferrer" target="_blank" data-umami-event="footer-whatsapp">
             <Icon name="whatsapp" /> WhatsApp us
           </a>
         </li>
@@ -55,7 +55,7 @@ const year = new Date().getFullYear();
         {publishedLocations.map((l) => <li>{l.name.includes(l.region) ? l.name : `${l.name}, ${l.region}`}</li>)}
         <li><a href={`tel:${site.contact.phone}`}>{site.contact.phoneDisplay}</a></li>
         <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
-        <li><a href={whatsappLink()} rel="noopener noreferrer" target="_blank">WhatsApp</a></li>
+        <li><a href={whatsappLink()} rel="noopener noreferrer" target="_blank" data-umami-event="footer-whatsapp">WhatsApp</a></li>
         <li>
           <a href={site.social.whatsappCommunity} rel="noopener noreferrer" target="_blank">
             WhatsApp community

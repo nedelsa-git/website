@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, envField } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
 // Production builds at the domain root and needs no override. The two env
@@ -20,4 +20,21 @@ export default defineConfig({
       lastmod: new Date(),
     }),
   ],
+  env: {
+    schema: {
+      // Same self-hosted Umami instance as the blog (analytics.apxlab.cc),
+      // its own website ID. Optional so a build with no secrets set still
+      // works — the script tag just doesn't render.
+      PUBLIC_UMAMI_SCRIPT_URL: envField.string({
+        access: "public",
+        context: "client",
+        optional: true,
+      }),
+      PUBLIC_UMAMI_WEBSITE_ID: envField.string({
+        access: "public",
+        context: "client",
+        optional: true,
+      }),
+    },
+  },
 });

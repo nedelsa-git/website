@@ -39,7 +39,12 @@ jobs:
 
       # No SITE or BASE_PATH override: the site is at the domain root now, so
       # astro.config.mjs's defaults (https://nedelsa.co, no base) are correct.
+      # Umami is optional in the schema, so a build with these secrets unset
+      # (e.g. a fork) still succeeds; the tracking script just doesn't render.
       - name: Build
+        env:
+          PUBLIC_UMAMI_SCRIPT_URL: ${{ secrets.PUBLIC_UMAMI_SCRIPT_URL }}
+          PUBLIC_UMAMI_WEBSITE_ID: ${{ secrets.PUBLIC_UMAMI_WEBSITE_ID }}
         run: npm run build
 
       - name: Check the build

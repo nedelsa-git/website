@@ -95,7 +95,7 @@ const metaDescription = metaBase + metaSuffix;
           <div><dt>Format</dt><dd>Group or one-to-one</dd></div>
           <div><dt>Where</dt><dd>{locationLine}</dd></div>
         </dl>
-        <Button href={whatsappLink(enquiry)} variant="primary" icon="whatsapp" external>
+        <Button href={whatsappLink(enquiry)} variant="primary" icon="whatsapp" external event="course-detail-top-cta" data-umami-event-course={course.slug}>
           Ask about the next batch
         </Button>
       </div>
@@ -151,7 +151,7 @@ const metaDescription = metaBase + metaSuffix;
             Dates are set batch by batch. Message Sona and she will tell you when the next
             one runs.
           </p>
-          <Button href={whatsappLink(enquiry)} variant="primary" icon="whatsapp" external>Ask about dates</Button>
+          <Button href={whatsappLink(enquiry)} variant="primary" icon="whatsapp" external event="course-detail-sidebar-cta" data-umami-event-course={course.slug}>Ask about dates</Button>
         </div>
       </aside>
     </div>

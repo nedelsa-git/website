@@ -19,7 +19,7 @@ import { site, publishedLocations, whatsappLink } from "../data/site";
         she will point you at the right class, even if that is a one-day course rather than
         a programme.
       </p>
-      <Button href={whatsappLink()} variant="primary" icon="whatsapp" external>Message on WhatsApp</Button>
+      <Button href={whatsappLink()} variant="primary" icon="whatsapp" external event="contact-cta">Message on WhatsApp</Button>
     </div>
   </CurvedSection>
 
@@ -32,7 +32,7 @@ import { site, publishedLocations, whatsappLink } from "../data/site";
             <dt>WhatsApp and phone</dt>
             <dd>
               <a href={`tel:${site.contact.phone}`}>{site.contact.phoneDisplay}</a>
-              <a href={whatsappLink()} rel="noopener noreferrer" target="_blank" class="social">
+              <a href={whatsappLink()} rel="noopener noreferrer" target="_blank" class="social" data-umami-event="contact-social-cta">
                 <Icon name="whatsapp" /> Chat on WhatsApp
               </a>
             </dd>

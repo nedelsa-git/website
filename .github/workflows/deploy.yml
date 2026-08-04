@@ -1,11 +1,11 @@
-# Staging preview on GitHub Pages: https://nedelsa-git.github.io/website/
+# Production deploy to GitHub Pages, served at https://nedelsa.co
 #
-# This is NOT the production deploy. The real site is nedelsa.co, and this copy
-# is deliberately blocked from search engines so it cannot compete with it for
-# the same terms. Two things do not work here and are expected to fail:
-#   - public/_redirects is Cloudflare-only, so the legacy Squarespace URLs 404
-#   - the site is served from /website/, not the domain root
-name: Deploy staging to GitHub Pages
+# Every push to main rebuilds and republishes. The custom domain is set in
+# Settings -> Pages and pinned by public/CNAME so a deploy cannot drop it.
+#
+# public/_redirects is a Cloudflare format and does nothing here, so
+# scripts/redirects.mjs turns it into static redirect pages after the audit.
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -33,43 +33,20 @@ jobs:
           node-version: 20
           cache: npm
 
-      - name: Configure Pages
-        id: pages
-        uses: actions/configure-pages@v5
-        with:
-          # Does not work as a first-run switch: the job token cannot create a
-          # Pages site ("Resource not accessible by integration"). Pages was
-          # turned on by hand in Settings -> Pages -> Source: GitHub Actions.
-          # Kept because it is a no-op once the site exists.
-          enablement: true
+      - uses: actions/configure-pages@v5
 
       - run: npm ci
 
+      # No SITE or BASE_PATH override: the site is at the domain root now, so
+      # astro.config.mjs's defaults (https://nedelsa.co, no base) are correct.
       - name: Build
-        env:
-          SITE: ${{ steps.pages.outputs.origin }}
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: npm run build
 
       - name: Check the build
         run: npm run audit
 
-      - name: Rewrite root-absolute paths for the /website subpath
-        # Astro's `base` prefixes its own /_astro/ assets but leaves hardcoded
-        # strings like /images/... and /about untouched, so those 404 on a
-        # project page. The negative lookahead stops a double prefix.
-        run: |
-          B='${{ steps.pages.outputs.base_path }}'
-          find dist -name '*.html' -print0 \
-            | xargs -0 perl -pi -e "s{\\b(href|src)=\"/(?!website/)}{\$1=\"$B/}g"
-          perl -pi -e "s{\"/(?!website/)}{\"$B/}g" dist/site.webmanifest
-
-      - name: Block search engines on the staging copy
-        # This copy is public but must never be indexed: duplicate content
-        # would compete with nedelsa.co for the same local search terms.
-        run: |
-          printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
-          rm -f dist/sitemap-index.xml dist/sitemap-0.xml
+      - name: Write the legacy Squarespace redirects
+        run: npm run redirects
 
       - uses: actions/upload-pages-artifact@v3
         with:

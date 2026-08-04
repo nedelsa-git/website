@@ -2,9 +2,9 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
-// The GitHub Pages job overrides these two so the staging copy resolves at
-// nedelsa-git.github.io/website/. Unset everywhere else, so a local or
-// production build is byte-identical to what it was before.
+// Production builds at the domain root and needs no override. The two env
+// vars stay as an escape hatch for a subpath preview build; unset everywhere,
+// including the deploy job.
 const SITE = process.env.SITE ?? "https://nedelsa.co";
 const BASE = process.env.BASE_PATH || undefined;
 

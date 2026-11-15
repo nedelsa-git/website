@@ -8,6 +8,8 @@
 // confirmed. The rest are still NEEDS CONFIRMATION and the seven short-term
 // courses render "Ask for pricing" until real numbers arrive.
 
+import { whatsappLink } from "./site";
+
 export type Course = {
   slug: string;
   title: string;
@@ -25,9 +27,76 @@ export type Course = {
   blurb: string;
   modules: { title: string; points: string[] }[];
   outcomes?: string[];
+  /** Overrides for the detail page's <title> and meta description. */
+  seoTitle?: string;
+  seoDescription?: string;
+  /** A dated live session sold on its own. While set, the course is featured
+      above the programmes and its card sells this session. The site is
+      static: delete the whole field after the date and redeploy, and the
+      course falls back to an ordinary on-demand short-term course. */
+  session?: {
+    mode: "online";
+    /** Human label, e.g. "Fri 27 Nov, 4–6 pm IST". */
+    label: string;
+    shortDate: string;
+    startDate: string;
+    endDate: string;
+    price: number;
+    includes: string[];
+    /** Google Form. null falls back to a prefilled WhatsApp message. */
+    signupUrl: string | null;
+  };
 };
 
 export const courses: Course[] = [
+  {
+    slug: "christmas-plum-cake",
+    image: "/images/cards/christmas-plum-cake.webp",
+    title: "Eggless Christmas Plum Cake Workshop",
+    kind: "workshop",
+    duration: "2 hours",
+    // In-studio price, any date on request. Confirmed by Ayan 2026-11-15.
+    price: 5000,
+    priceConfirmed: true,
+    eggless: true,
+    seoTitle: "Eggless Plum Cake Class, Live 27 Nov",
+    seoDescription:
+      "A 2-hour live online class with Sona on 27 Nov, 4–6 pm IST. Fruit soaking, black jack from scratch and a fail-proof eggless plum cake. ₹899, recording included.",
+    summary:
+      "Two hours, live with Sona, on the cake most people only buy: an eggless Christmas plum cake. You learn to soak the fruit two ways, make black jack from scratch, and bake a recipe that works the first time, then how to store it so it keeps.",
+    blurb: "Live online on 27 Nov, or in the studio on a date you pick.",
+    modules: [
+      {
+        title: "What you learn",
+        points: [
+          "How to choose and prep Christmas fruits: an instant soaking method and the traditional alcohol-based soak",
+          "How to make black jack from scratch",
+          "A fail-proof plum cake recipe",
+          "How to store it and how long it keeps",
+        ],
+      },
+    ],
+    outcomes: [
+      "Soak dried fruit quickly when Christmas sneaks up on you, or the slow traditional way",
+      "Make your own black jack instead of buying colouring",
+      "Bake a dark, moist eggless plum cake and know how long it will keep",
+    ],
+    session: {
+      mode: "online",
+      label: "Fri 27 Nov, 4–6 pm IST",
+      shortDate: "27 Nov",
+      startDate: "2026-11-27T16:00:00+05:30",
+      endDate: "2026-11-27T18:00:00+05:30",
+      price: 899,
+      includes: [
+        "The class recording, yours for a week",
+        "A bonus egg-based recipe",
+        "WhatsApp support after the class",
+      ],
+      signupUrl: null,
+    },
+  },
+
   {
     slug: "beginner-baking-course",
     image: "/images/cards/beginner-baking-course.webp",
@@ -487,9 +556,25 @@ export const courses: Course[] = [
 ];
 
 export const programmes = courses.filter((c) => c.kind === "programme");
-export const workshops = courses.filter((c) => c.kind === "workshop");
+export const workshops = courses.filter((c) => c.kind === "workshop" && !c.session);
+/** Courses with a dated live session: shown above everything else. */
+export const featured = courses.filter((c) => c.session);
+
+export function formatRupees(n: number): string {
+  return `₹${n.toLocaleString("en-IN")}`;
+}
+
+/** Where the session's sign-up button goes: the form, or WhatsApp until
+    there is one. */
+export function signupHref(c: Course): string {
+  if (!c.session) return "";
+  return (
+    c.session.signupUrl ??
+    whatsappLink(`Hi Sona, I'd like to sign up for the ${c.title} on ${c.session.label}.`)
+  );
+}
 
 export function formatPrice(c: Course): string {
   if (c.price === null) return "Ask for pricing";
-  return `₹${c.price.toLocaleString("en-IN")}`;
+  return formatRupees(c.price);
 }

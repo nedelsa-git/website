@@ -1,0 +1,69 @@
+---
+import { featured, formatRupees } from "../data/courses";
+
+// Driven by the course data, not by site.announcement: deleting a course's
+// `session` removes its card feature and this bar in the same edit.
+const course = featured[0];
+const href = course ? `/classes/${course.slug}` : "";
+const here = course && Astro.url.pathname.replace(/\.html$/, "").endsWith(href);
+---
+
+{
+  course && course.session && !here && (
+    <a class="announce" href={href} data-umami-event="banner-click" data-umami-event-course={course.slug}>
+      <span class="wrap announce-inner">
+        <span class="tag">Live online</span>
+        <span class="what">{course.title}</span>
+        <span class="when">{course.session.label} · {formatRupees(course.session.price)}</span>
+        <span class="go">Sign up <span aria-hidden="true">&rarr;</span></span>
+      </span>
+    </a>
+  )
+}
+
+<style>
+  /* Deliberately not terracotta: the booking colour belongs to the page's
+     own CTA, one per screen. */
+  .announce {
+    display: block;
+    background: var(--olive-deep);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .announce-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    column-gap: var(--space-3);
+    row-gap: 2px;
+    padding-block: 10px;
+    text-align: center;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--crust);
+  }
+  .what {
+    font-weight: 600;
+  }
+  .go {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .announce:hover .go,
+  .announce:focus-visible .go {
+    text-decoration-thickness: 2px;
+  }
+  @media (max-width: 640px) {
+    .what {
+      flex-basis: 100%;
+    }
+  }
+</style>

@@ -1,6 +1,6 @@
 ---
 import Button from "./Button.astro";
-import { formatPrice, type Course } from "../data/courses";
+import { formatPrice, formatRupees, signupHref, type Course } from "../data/courses";
 import { whatsappLink } from "../data/site";
 
 interface Props {
@@ -22,6 +22,7 @@ const seatLabel = !hasSeats
       ? `${seats} seats left`
       : `${seats} seats`;
 const showBadge = course.kind === "programme" && Boolean(course.image);
+const session = course.session;
 const cta = `Hi Sona, I'd like to know about the next ${course.title} batch.`;
 ---
 
@@ -49,7 +50,7 @@ const cta = `Hi Sona, I'd like to know about the next ${course.title} batch.`;
   }
   <div class="head">
     <span class="eyebrow">
-      {course.kind === "programme" ? "Programme" : "Short-term course"}
+      {session ? `Live online · ${session.label}` : course.kind === "programme" ? "Programme" : "Short-term course"}
     </span>
     {!course.image && <h3><a href={`/classes/${course.slug}`}>{course.title}</a></h3>}
     <p class="meta">
@@ -61,14 +62,34 @@ const cta = `Hi Sona, I'd like to know about the next ${course.title} batch.`;
   </div>
 
   <div class="foot">
-    <span class="price num">{formatPrice(course)}</span>
+    {
+      session ? (
+        <span class="price num">
+          {formatRupees(session.price)} <span class="price-note">online</span>
+          <span class="price-alt small">In the studio: {formatPrice(course)}, any date</span>
+        </span>
+      ) : (
+        <span class="price num">{formatPrice(course)}</span>
+      )
+    }
     {seatLabel && (
       <span class:list={["seats", (low || soldOut) && "seats--low"]}>{seatLabel}</span>
     )}
   </div>
 
   {
-    soldOut ? (
+    session ? (
+      <Button
+        href={signupHref(course)}
+        variant="primary"
+        external
+        event="session-signup"
+        data-umami-event-course={course.slug}
+        data-umami-event-from="card"
+      >
+        Sign up for {session.shortDate}
+      </Button>
+    ) : soldOut ? (
       <Button
         href={whatsappLink(`Hi Sona, please add me to the waitlist for ${course.title}.`)}
         variant="ghost"
@@ -105,6 +126,17 @@ const cta = `Hi Sona, I'd like to know about the next ${course.title} batch.`;
     flex-direction: column;
     gap: var(--space-4);
     height: 100%;
+  }
+  .price-note {
+    font-size: 0.7em;
+    font-weight: 500;
+    color: var(--soft);
+  }
+  .price-alt {
+    display: block;
+    font-weight: 500;
+    color: var(--soft);
+    margin-top: 2px;
   }
   .card--full {
     opacity: 0.72;

@@ -1,8 +1,9 @@
 ---
 import Base from "../../layouts/Base.astro";
 import CourseCard from "../../components/CourseCard.astro";
+import FeaturedSession from "../../components/FeaturedSession.astro";
 import CurvedSection from "../../components/CurvedSection.astro";
-import { programmes, workshops, courses } from "../../data/courses";
+import { programmes, workshops, courses, featured } from "../../data/courses";
 import { site } from "../../data/site";
 
 const itemList = {
@@ -34,6 +35,12 @@ const itemList = {
       </p>
     </div>
   </CurvedSection>
+
+  {featured.length > 0 && (
+    <CurvedSection tone="cream" id="next-live-class">
+      <FeaturedSession />
+    </CurvedSection>
+  )}
 
   <CurvedSection tone="cream" id="programmes">
     <div class="sec-head">

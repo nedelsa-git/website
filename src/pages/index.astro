@@ -3,13 +3,14 @@ import Base from "../layouts/Base.astro";
 import Brand from "../components/Brand.astro";
 import Button from "../components/Button.astro";
 import CourseCard from "../components/CourseCard.astro";
+import FeaturedSession from "../components/FeaturedSession.astro";
 import CurvedSection from "../components/CurvedSection.astro";
 import CalloutBand from "../components/CalloutBand.astro";
 import ArchImage from "../components/ArchImage.astro";
 import PhotoWall from "../components/PhotoWall.astro";
 import Reviews from "../components/Reviews.astro";
 import { hasReviews, aggregate } from "../data/reviews";
-import { programmes, workshops } from "../data/courses";
+import { programmes, workshops, featured } from "../data/courses";
 import { site, locationLine, whatsappLink } from "../data/site";
 
 // Ported from the three-up block on the current homepage.
@@ -87,6 +88,13 @@ const tailoring = [
       />
     </div>
   </CurvedSection>
+
+  <!-- ---------- dated live session, while one exists ---------- -->
+  {featured.length > 0 && (
+    <CurvedSection tone="cream" id="next-live-class">
+      <FeaturedSession />
+    </CurvedSection>
+  )}
 
   <!-- ---------- what you get ---------- -->
   <CurvedSection tone="cream">

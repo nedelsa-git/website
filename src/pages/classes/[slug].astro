@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import Button from "../../components/Button.astro";
 import CourseCard from "../../components/CourseCard.astro";
 import CurvedSection from "../../components/CurvedSection.astro";
-import { courses, formatPrice, type Course } from "../../data/courses";
+import { courses, formatPrice, formatRupees, signupHref, type Course } from "../../data/courses";
 import { site, publishedLocations, locationLine, whatsappLink } from "../../data/site";
 
 export function getStaticPaths() {
@@ -14,6 +14,7 @@ interface Props {
   course: Course;
 }
 const { course } = Astro.props;
+const session = course.session;
 const related = courses.filter((c) => c.slug !== course.slug && c.kind === course.kind).slice(0, 3);
 
 const schema = {
@@ -51,9 +52,28 @@ const schema = {
         },
       },
     })),
-    ...(site.onlineClasses
-      ? [{ "@type": "CourseInstance", courseMode: "Online", courseWorkload: course.duration }]
-      : []),
+    ...(session
+      ? [
+          {
+            "@type": "CourseInstance",
+            courseMode: "Online",
+            courseWorkload: course.duration,
+            startDate: session.startDate,
+            endDate: session.endDate,
+            location: { "@type": "VirtualLocation", url: `${site.url}/classes/${course.slug}` },
+            instructor: { "@type": "Person", name: site.founder.name },
+            offers: {
+              "@type": "Offer",
+              price: session.price,
+              priceCurrency: "INR",
+              category: "Paid",
+              url: `${site.url}/classes/${course.slug}`,
+            },
+          },
+        ]
+      : site.onlineClasses
+        ? [{ "@type": "CourseInstance", courseMode: "Online", courseWorkload: course.duration }]
+        : []),
   ],
 };
 
@@ -72,8 +92,8 @@ const metaDescription = metaBase + metaSuffix;
 ---
 
 <Base
-  title={`${course.title} (${course.duration})`}
-  description={metaDescription}
+  title={course.seoTitle ?? `${course.title} (${course.duration})`}
+  description={course.seoDescription ?? metaDescription}
   schema={schema}
 >
   <CurvedSection tone="sand" curveBottom>
@@ -84,20 +104,43 @@ const metaDescription = metaBase + metaSuffix;
     <div class:list={["top", course.image && "top--media"]}>
       <div class="top-copy">
         <span class="eyebrow">
-          {course.kind === "programme" ? "Programme" : "Short-term course"}
+          {session ? "Live online" : course.kind === "programme" ? "Programme" : "Short-term course"}
           {course.eggless && " · 100% eggless"}
         </span>
         <h1>{course.title}</h1>
         <p class="lead">{course.summary}</p>
-        <dl class="facts">
-          <div><dt>Duration</dt><dd>{course.duration}</dd></div>
-          <div><dt>Price</dt><dd class="num">{formatPrice(course)}</dd></div>
-          <div><dt>Format</dt><dd>Group or one-to-one</dd></div>
-          <div><dt>Where</dt><dd>{locationLine}</dd></div>
-        </dl>
-        <Button href={whatsappLink(enquiry)} variant="primary" icon="whatsapp" external event="course-detail-top-cta" data-umami-event-course={course.slug}>
-          Ask about the next batch
-        </Button>
+        {
+          session ? (
+            <>
+              <dl class="facts">
+                <div><dt>When</dt><dd>{session.label}</dd></div>
+                <div><dt>Duration</dt><dd>{course.duration}, live</dd></div>
+                <div><dt>Online</dt><dd class="num">{formatRupees(session.price)}</dd></div>
+                <div><dt>In the studio</dt><dd class="num">{formatPrice(course)}, any date</dd></div>
+              </dl>
+              <div class="ctas">
+                <Button href={signupHref(course)} variant="primary" external event="session-signup" data-umami-event-course={course.slug} data-umami-event-from="detail-top">
+                  Sign up for {session.shortDate}
+                </Button>
+                <Button href={whatsappLink(`Hi Sona, I'd like to book the ${course.title} in the studio.`)} variant="ghost" icon="whatsapp" external event="course-detail-top-cta" data-umami-event-course={course.slug}>
+                  Book an in-studio date
+                </Button>
+              </div>
+            </>
+          ) : (
+            <>
+              <dl class="facts">
+                <div><dt>Duration</dt><dd>{course.duration}</dd></div>
+                <div><dt>Price</dt><dd class="num">{formatPrice(course)}</dd></div>
+                <div><dt>Format</dt><dd>Group or one-to-one</dd></div>
+                <div><dt>Where</dt><dd>{locationLine}</dd></div>
+              </dl>
+              <Button href={whatsappLink(enquiry)} variant="primary" icon="whatsapp" external event="course-detail-top-cta" data-umami-event-course={course.slug}>
+                Ask about the next batch
+              </Button>
+            </>
+          )
+        }
       </div>
       {
         course.image && (
@@ -146,13 +189,34 @@ const metaDescription = metaBase + metaSuffix;
             </div>
           )
         }
-        <div class="ask">
-          <p class="small">
-            Dates are set batch by batch. Message Sona and she will tell you when the next
-            one runs.
-          </p>
-          <Button href={whatsappLink(enquiry)} variant="primary" icon="whatsapp" external event="course-detail-sidebar-cta" data-umami-event-course={course.slug}>Ask about dates</Button>
-        </div>
+        {
+          session ? (
+            <div class="ask">
+              <h2>Live online: {session.label}</h2>
+              <p class="small">
+                <span class="num">{formatRupees(session.price)}</span>. You get the class
+                recording for a week, a bonus egg-based recipe, and WhatsApp support after
+                the class.
+              </p>
+              <Button href={signupHref(course)} variant="primary" external event="session-signup" data-umami-event-course={course.slug} data-umami-event-from="detail-sidebar">
+                Sign up for {session.shortDate}
+              </Button>
+              <p class="small">
+                Prefer to bake it in the studio? The in-person class is{" "}
+                <span class="num">{formatPrice(course)}</span>, on a date that suits you.{" "}
+                <a href={whatsappLink(`Hi Sona, I'd like to book the ${course.title} in the studio.`)} target="_blank" rel="noopener noreferrer" data-umami-event="course-detail-sidebar-cta" data-umami-event-course={course.slug}>Message Sona</a>.
+              </p>
+            </div>
+          ) : (
+            <div class="ask">
+              <p class="small">
+                Dates are set batch by batch. Message Sona and she will tell you when the next
+                one runs.
+              </p>
+              <Button href={whatsappLink(enquiry)} variant="primary" icon="whatsapp" external event="course-detail-sidebar-cta" data-umami-event-course={course.slug}>Ask about dates</Button>
+            </div>
+          )
+        }
       </aside>
     </div>
   </CurvedSection>
@@ -224,6 +288,11 @@ const metaDescription = metaBase + metaSuffix;
     letter-spacing: -0.02em;
   }
 
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
   .facts {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));

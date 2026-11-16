@@ -93,7 +93,7 @@ export const courses: Course[] = [
         "A bonus egg-based recipe",
         "WhatsApp support after the class",
       ],
-      signupUrl: null,
+      signupUrl: "https://forms.gle/vDmUZVwnSPYjxcrD7",
     },
   },
 

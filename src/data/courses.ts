@@ -8,8 +8,6 @@
 // confirmed. The rest are still NEEDS CONFIRMATION and the seven short-term
 // courses render "Ask for pricing" until real numbers arrive.
 
-import { whatsappLink } from "./site";
-
 export type Course = {
   slug: string;
   title: string;
@@ -30,21 +28,24 @@ export type Course = {
   /** Overrides for the detail page's <title> and meta description. */
   seoTitle?: string;
   seoDescription?: string;
-  /** A dated live session sold on its own. While set, the course is featured
-      above the programmes and its card sells this session. The site is
-      static: delete the whole field after the date and redeploy, and the
-      course falls back to an ordinary on-demand short-term course. */
-  session?: {
-    mode: "online";
-    /** Human label, e.g. "Fri 27 Nov, 4–6 pm IST". */
-    label: string;
-    shortDate: string;
-    startDate: string;
-    endDate: string;
+  /** A recorded online course, sold through /buy/<slug>. While set, the
+      course is featured above the programmes, the sitewide banner sells it
+      and its card links to the buy page. Delete the field to stop selling it. */
+  online?: {
     price: number;
+    /** Measured from the delivered file, e.g. "about 44 minutes". */
+    runtime: string;
+    /** ISO 8601 duration for schema.org courseWorkload. */
+    workload: string;
     includes: string[];
-    /** Google Form. null falls back to a prefilled WhatsApp message. */
-    signupUrl: string | null;
+    /** Chapter marks from the delivered video, not from COURSE-INFO.md
+        (that table predates the 1.075x speed-up). */
+    chapters: { at: string; title: string }[];
+    stills: { src: string; alt: string }[];
+    faqs: { q: string; a: string }[];
+    /** Google Form for name, email and payment screenshot. null falls back
+        to sending the screenshot on WhatsApp. */
+    formUrl: string | null;
   };
 };
 
@@ -52,25 +53,25 @@ export const courses: Course[] = [
   {
     slug: "christmas-plum-cake",
     image: "/images/cards/christmas-plum-cake.webp",
-    title: "Eggless Christmas Plum Cake Workshop",
+    title: "Eggless Christmas Plum Cake",
     kind: "workshop",
     duration: "2 hours",
     // In-studio price, any date on request. Confirmed by Ayan 2026-11-15.
     price: 5000,
     priceConfirmed: true,
     eggless: true,
-    seoTitle: "Eggless Plum Cake Class, Live 27 Nov",
+    seoTitle: "Eggless Plum Cake Online Course",
     seoDescription:
-      "A 2-hour live online class with Sona on 27 Nov, 4–6 pm IST. Fruit soaking, black jack from scratch and a fail-proof eggless plum cake. ₹899, recording included.",
+      "Sona's eggless Christmas plum cake as an online course: 11 chapters, recipe PDF and 3 months of WhatsApp support. ₹999, watch any time for 12 months.",
     summary:
-      "Two hours, live with Sona, on the cake most people only buy: an eggless Christmas plum cake. You learn to soak the fruit two ways, make black jack from scratch, and bake a recipe that works the first time, then how to store it so it keeps.",
-    blurb: "Live online on 27 Nov, or in the studio on a date you pick.",
+      "Sona's eggless Christmas plum cake class, filmed and edited into an online course. Soak the fruit two ways, make molasses from scratch and bake a dark, moist plum cake, then store, feed and slice it. Watch at your own pace, any time for 12 months.",
+    blurb: "Online course, ₹999. Or bake it in the studio on a date you pick.",
     modules: [
       {
         title: "What you learn",
         points: [
           "How to choose and prep Christmas fruits: an instant soaking method and the traditional alcohol-based soak",
-          "How to make black jack from scratch",
+          "How to make molasses from scratch",
           "A fail-proof plum cake recipe",
           "How to store it and how long it keeps",
         ],
@@ -78,22 +79,94 @@ export const courses: Course[] = [
     ],
     outcomes: [
       "Soak dried fruit quickly when Christmas sneaks up on you, or the slow traditional way",
-      "Make your own black jack instead of buying colouring",
+      "Make your own molasses instead of buying colouring",
       "Bake a dark, moist eggless plum cake and know how long it will keep",
     ],
-    session: {
-      mode: "online",
-      label: "Fri 27 Nov, 4–6 pm IST",
-      shortDate: "27 Nov",
-      startDate: "2026-11-27T16:00:00+05:30",
-      endDate: "2026-11-27T18:00:00+05:30",
-      price: 899,
+    online: {
+      price: 999,
+      runtime: "about 44 minutes",
+      workload: "PT44M",
       includes: [
-        "The class recording, yours for a week",
-        "A bonus egg-based recipe",
-        "WhatsApp support after the class",
+        "The full course video: 11 chapters, about 44 minutes",
+        "The recipe as a PDF, with every quantity",
+        "WhatsApp support from Sona for 3 months",
+        "Watch any time, as often as you like, for 12 months",
       ],
-      signupUrl: "https://forms.gle/vDmUZVwnSPYjxcrD7",
+      chapters: [
+        { at: "0:00", title: "Welcome" },
+        { at: "0:49", title: "Two ways to soak your fruit" },
+        { at: "3:36", title: "Instant soak with grape juice" },
+        { at: "11:38", title: "Homemade molasses" },
+        { at: "17:03", title: "Dry ingredients" },
+        { at: "21:14", title: "Wet ingredients" },
+        { at: "25:00", title: "Fruit in, preheat, fold" },
+        { at: "27:26", title: "Lining the tin and filling it" },
+        { at: "30:24", title: "Testing and demoulding" },
+        { at: "31:58", title: "Poking, feeding and storing" },
+        { at: "35:10", title: "Dusting and slicing" },
+        { at: "37:38", title: "Long soak: fruit in brandy" },
+      ],
+      stills: [
+        {
+          src: "/images/plum-course/soak.webp",
+          alt: "Grape juice poured over chopped dried fruit in a pan for the instant soak",
+        },
+        {
+          src: "/images/plum-course/molasses.webp",
+          alt: "Brown sugar and jaggery cooking down to dark molasses",
+        },
+        {
+          src: "/images/plum-course/fold.webp",
+          alt: "Plum cake batter being folded with a spatula, dry ingredients beside it",
+        },
+        {
+          src: "/images/plum-course/demould.webp",
+          alt: "The baked plum cake turned out of its tin onto a cooling rack",
+        },
+        {
+          src: "/images/plum-course/slice.webp",
+          alt: "A slice of the finished plum cake, dense with fruit",
+        },
+        {
+          src: "/images/plum-course/long-soak.webp",
+          alt: "A tray of dried fruit soaked for the long, traditional method",
+        },
+      ],
+      faqs: [
+        {
+          q: "Is it really egg-free?",
+          a: "Yes, the whole recipe. Condensed milk does the job the eggs would.",
+        },
+        {
+          q: "Can I make it without alcohol?",
+          a: "Yes. Sona teaches both versions side by side: fruit soaked the same day in grape juice, and the cake brushed with juice, jam or orange marmalade instead of brandy.",
+        },
+        {
+          q: "Is it too late to start for Christmas?",
+          a: "Not with the instant soak, which is done the same day. If you want the traditional brandy soak, start it in the first week of December.",
+        },
+        {
+          q: "What do I need?",
+          a: "An OTG or oven, a 7-inch round tin, a digital kitchen scale, measuring spoons, a whisk and a saucepan. Every ingredient and quantity is in the recipe PDF.",
+        },
+        {
+          q: "How long does the cake keep?",
+          a: "Without alcohol, 3 to 4 days in an airtight container at room temperature, or up to 10 days in the fridge. With alcohol, up to 3 weeks at room temperature, or up to 2 months in the fridge if you keep feeding it.",
+        },
+        {
+          q: "What language is it in?",
+          a: "English, with some Hindi.",
+        },
+        {
+          q: "How do I get the course?",
+          a: "Once your payment is checked, Sona shares a Google Drive folder with the video and the recipe PDF to the email you give. Drive needs a Google account, so use your Gmail address and check the spelling.",
+        },
+        {
+          q: "Can I share it, or get a refund?",
+          a: "The course is for the buyer only, so please don't share or forward it. There are no refunds or transfers. If we can't give you access, you get a full refund.",
+        },
+      ],
+      formUrl: null,
     },
   },
 
@@ -556,22 +629,16 @@ export const courses: Course[] = [
 ];
 
 export const programmes = courses.filter((c) => c.kind === "programme");
-export const workshops = courses.filter((c) => c.kind === "workshop" && !c.session);
-/** Courses with a dated live session: shown above everything else. */
-export const featured = courses.filter((c) => c.session);
+export const workshops = courses.filter((c) => c.kind === "workshop" && !c.online);
+/** Courses sold as a recorded online course: shown above everything else. */
+export const featured = courses.filter((c) => c.online);
 
 export function formatRupees(n: number): string {
   return `₹${n.toLocaleString("en-IN")}`;
 }
 
-/** Where the session's sign-up button goes: the form, or WhatsApp until
-    there is one. */
-export function signupHref(c: Course): string {
-  if (!c.session) return "";
-  return (
-    c.session.signupUrl ??
-    whatsappLink(`Hi Sona, I'd like to sign up for the ${c.title} on ${c.session.label}.`)
-  );
+export function buyHref(c: Course): string {
+  return `/buy/${c.slug}`;
 }
 
 export function formatPrice(c: Course): string {

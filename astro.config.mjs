@@ -15,7 +15,7 @@ export default defineConfig({
   build: { format: "file" },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes("/404"),
+      filter: (page) => !page.includes("/404") && !page.includes("/buy/"),
       changefreq: "weekly",
       lastmod: new Date(),
     }),

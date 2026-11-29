@@ -1,0 +1,253 @@
+---
+import Base from "../../layouts/Base.astro";
+import Button from "../../components/Button.astro";
+import CurvedSection from "../../components/CurvedSection.astro";
+import { featured, formatRupees, type Course } from "../../data/courses";
+import { site, whatsappLink } from "../../data/site";
+
+export function getStaticPaths() {
+  return featured.map((course) => ({ params: { slug: course.slug }, props: { course } }));
+}
+
+interface Props {
+  course: Course;
+}
+const { course } = Astro.props;
+const online = course.online!;
+const price = formatRupees(online.price);
+const upiId = "nedelsa@ybl";
+
+// Google Forms only renders inside an iframe from its embed URL.
+const embedSrc = online.formUrl?.includes("docs.google.com/forms")
+  ? online.formUrl.replace(/viewform.*$/, "viewform?embedded=true")
+  : online.formUrl;
+const paidMessage = `Hi Sona, I've paid ${price} for the ${course.title} online course. Name: . Gmail: . Payment screenshot attached.`;
+---
+
+<Base
+  noindex
+  title="Buy the Plum Cake Online Course"
+  description={`Pay ${price} by UPI and send your details to get the ${course.title} online course, the recipe PDF and 3 months of WhatsApp support.`}
+>
+  <CurvedSection tone="sand" curveBottom>
+    <nav class="crumbs meta" aria-label="Breadcrumb">
+      <a href="/classes">Classes</a> <span aria-hidden="true">&rsaquo;</span>
+      <a href={`/classes/${course.slug}`}>{course.title}</a> <span aria-hidden="true">&rsaquo;</span>
+      <span>Buy</span>
+    </nav>
+    <div class="intro">
+      <span class="eyebrow">Online course</span>
+      <h1>Buy the plum cake course</h1>
+      <p class="lead">
+        <span class="num">{price}</span> for the course video, the recipe PDF and 3 months of
+        WhatsApp support with Sona. It takes three steps.
+      </p>
+    </div>
+  </CurvedSection>
+
+  <CurvedSection tone="cream">
+    <div class="body">
+      <ol class="steps">
+        <li class="step">
+          <h2>Pay <span class="num">{price}</span> by UPI</h2>
+          <div class="pay">
+            <img src="/images/upi-qr.png" width="474" height="568" alt={`UPI QR code for NEDELSA, ${upiId}`} class="qr" />
+            <div class="pay-copy">
+              <p>Scan the code with any UPI app, or pay to this UPI ID:</p>
+              <p class="upi num">{upiId}</p>
+              <p class="small">
+                The payee shows as NEDELSA. On your phone? Take a screenshot of the code and
+                use "scan from gallery" in your UPI app.
+              </p>
+            </div>
+          </div>
+        </li>
+        <li class="step">
+          <h2>Take a screenshot of the payment</h2>
+          <p>The confirmation screen showing <span class="num">{price}</span> paid to NEDELSA.</p>
+        </li>
+        <li class="step">
+          <h2>Send your details</h2>
+          {
+            embedSrc ? (
+              <>
+                <p>
+                  Your name, your Gmail address, your WhatsApp number and the payment
+                  screenshot. The course is shared to that Gmail address, so check the spelling.
+                </p>
+                <iframe src={embedSrc} title="Course purchase form" loading="lazy" class="form" />
+                <p class="small">
+                  Form not loading?{" "}
+                  <a href={online.formUrl} target="_blank" rel="noopener noreferrer" data-umami-event="buy-form-open" data-umami-event-course={course.slug}>Open it in a new tab</a>.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  Send the payment screenshot to Sona on WhatsApp with your name and your Gmail
+                  address. The course is shared to that Gmail address, so check the spelling.
+                </p>
+                <Button href={whatsappLink(paidMessage)} variant="primary" icon="whatsapp" external event="buy-whatsapp" data-umami-event-course={course.slug}>
+                  Send it on WhatsApp
+                </Button>
+              </>
+            )
+          }
+        </li>
+      </ol>
+
+      <aside class="aside">
+        <div class="box">
+          <h2>What happens next</h2>
+          <p class="small">
+            Sona checks your payment and shares a Google Drive folder with the video and the
+            recipe PDF to your Gmail address. Open it from the email Google sends you, signed in
+            to that account.
+          </p>
+        </div>
+        <div class="box">
+          <h2>The terms</h2>
+          <ul class="small">
+            <li>Watch any time, as often as you like, for 12 months from purchase.</li>
+            <li>Use a Google account email (Gmail). Google Drive only shares to Google accounts.</li>
+            <li>
+              WhatsApp support for 3 months from purchase on{" "}
+              <span class="num">{site.contact.phoneDisplay}</span>. Sona replies within 48 hours,
+              between 11 am and 4 pm.
+            </li>
+            <li>The course is for you only. Please don't share, forward or re-upload the video or the recipe.</li>
+            <li>No refunds or transfers. If we can't give you access, you get a full refund.</li>
+          </ul>
+          <p class="small">By paying and sending your details, you agree to these terms.</p>
+        </div>
+      </aside>
+    </div>
+  </CurvedSection>
+</Base>
+
+<style>
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+  }
+  .crumbs a {
+    color: var(--soft);
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    max-width: min(62ch, 100%);
+  }
+  .intro h1 {
+    font-size: clamp(32px, 5.5vw, 48px);
+    letter-spacing: -0.02em;
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: start;
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    counter-reset: step;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+  }
+  .step {
+    counter-increment: step;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+  .step h2 {
+    font-size: 24px;
+  }
+  .step h2::before {
+    content: counter(step) ". ";
+    color: var(--terra);
+  }
+  .step > p {
+    color: var(--soft);
+    max-width: min(62ch, 100%);
+  }
+  .pay {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5);
+  }
+  .qr {
+    width: 220px;
+    height: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--rule);
+  }
+  .pay-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-width: min(34ch, 100%);
+  }
+  .pay-copy .small {
+    color: var(--soft);
+  }
+  .upi {
+    font-size: 22px;
+    font-weight: 650;
+    user-select: all;
+  }
+  .form {
+    width: 100%;
+    height: 1400px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+    background: #fff;
+  }
+
+  .aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    position: sticky;
+    top: 100px;
+  }
+  .box {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    box-shadow: var(--shadow-sm);
+    color: var(--soft);
+  }
+  .box h2 {
+    font-size: 18px;
+    color: var(--ink);
+  }
+  .box ul {
+    padding-left: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  @media (max-width: 900px) {
+    .body {
+      grid-template-columns: 1fr;
+    }
+    .aside {
+      position: static;
+    }
+  }
+</style>

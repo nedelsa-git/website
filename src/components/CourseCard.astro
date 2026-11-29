@@ -1,6 +1,6 @@
 ---
 import Button from "./Button.astro";
-import { formatPrice, formatRupees, signupHref, type Course } from "../data/courses";
+import { buyHref, formatPrice, formatRupees, type Course } from "../data/courses";
 import { whatsappLink } from "../data/site";
 
 interface Props {
@@ -22,7 +22,7 @@ const seatLabel = !hasSeats
       ? `${seats} seats left`
       : `${seats} seats`;
 const showBadge = course.kind === "programme" && Boolean(course.image);
-const session = course.session;
+const online = course.online;
 const cta = `Hi Sona, I'd like to know about the next ${course.title} batch.`;
 ---
 
@@ -50,7 +50,7 @@ const cta = `Hi Sona, I'd like to know about the next ${course.title} batch.`;
   }
   <div class="head">
     <span class="eyebrow">
-      {session ? `Live online · ${session.label}` : course.kind === "programme" ? "Programme" : "Short-term course"}
+      {online ? `Online course · ${online.runtime}` : course.kind === "programme" ? "Programme" : "Short-term course"}
     </span>
     {!course.image && <h3><a href={`/classes/${course.slug}`}>{course.title}</a></h3>}
     <p class="meta">
@@ -63,9 +63,9 @@ const cta = `Hi Sona, I'd like to know about the next ${course.title} batch.`;
 
   <div class="foot">
     {
-      session ? (
+      online ? (
         <span class="price num">
-          {formatRupees(session.price)} <span class="price-note">online</span>
+          {formatRupees(online.price)} <span class="price-note">online</span>
           <span class="price-alt small">In the studio: {formatPrice(course)}, any date</span>
         </span>
       ) : (
@@ -78,16 +78,15 @@ const cta = `Hi Sona, I'd like to know about the next ${course.title} batch.`;
   </div>
 
   {
-    session ? (
+    online ? (
       <Button
-        href={signupHref(course)}
+        href={buyHref(course)}
         variant="primary"
-        external
-        event="session-signup"
+        event="course-buy"
         data-umami-event-course={course.slug}
         data-umami-event-from="card"
       >
-        Sign up for {session.shortDate}
+        Buy now
       </Button>
     ) : soldOut ? (
       <Button

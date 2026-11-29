@@ -7,16 +7,16 @@ import { featured, formatRupees } from "../data/courses";
   featured.map((course) => (
     <div class="feature">
       <div class="copy">
-        <span class="eyebrow">Next live class</span>
+        <span class="eyebrow">Online course</span>
         <h2>Bake your own Christmas plum cake this year</h2>
         <p class="lead">
-          Two hours, live online with Sona, on {course.session!.label}.{" "}
-          <span class="num">{formatRupees(course.session!.price)}</span>.
+          Sona's eggless plum cake class, recorded for you to watch at home.{" "}
+          <span class="num">{formatRupees(course.online!.price)}</span>.
         </p>
         <ul class="incl">
-          {course.session!.includes.map((i) => <li>{i}</li>)}
+          {course.online!.includes.map((i) => <li>{i}</li>)}
         </ul>
-        <a class="more" href={`/classes/${course.slug}`}>What the class covers</a>
+        <a class="more" href={`/classes/${course.slug}`}>What the course covers</a>
       </div>
       <CourseCard course={course} />
     </div>

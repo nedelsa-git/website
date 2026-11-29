@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import Button from "../../components/Button.astro";
 import CourseCard from "../../components/CourseCard.astro";
 import CurvedSection from "../../components/CurvedSection.astro";
-import { courses, formatPrice, formatRupees, signupHref, type Course } from "../../data/courses";
+import { buyHref, courses, formatPrice, formatRupees, type Course } from "../../data/courses";
 import { site, publishedLocations, locationLine, whatsappLink } from "../../data/site";
 
 export function getStaticPaths() {
@@ -14,7 +14,7 @@ interface Props {
   course: Course;
 }
 const { course } = Astro.props;
-const session = course.session;
+const online = course.online;
 const related = courses.filter((c) => c.slug !== course.slug && c.kind === course.kind).slice(0, 3);
 
 const schema = {
@@ -52,19 +52,16 @@ const schema = {
         },
       },
     })),
-    ...(session
+    ...(online
       ? [
           {
             "@type": "CourseInstance",
             courseMode: "Online",
-            courseWorkload: course.duration,
-            startDate: session.startDate,
-            endDate: session.endDate,
-            location: { "@type": "VirtualLocation", url: `${site.url}/classes/${course.slug}` },
+            courseWorkload: online.workload,
             instructor: { "@type": "Person", name: site.founder.name },
             offers: {
               "@type": "Offer",
-              price: session.price,
+              price: online.price,
               priceCurrency: "INR",
               category: "Paid",
               url: `${site.url}/classes/${course.slug}`,
@@ -104,23 +101,23 @@ const metaDescription = metaBase + metaSuffix;
     <div class:list={["top", course.image && "top--media"]}>
       <div class="top-copy">
         <span class="eyebrow">
-          {session ? "Live online" : course.kind === "programme" ? "Programme" : "Short-term course"}
+          {online ? "Online course" : course.kind === "programme" ? "Programme" : "Short-term course"}
           {course.eggless && " · 100% eggless"}
         </span>
         <h1>{course.title}</h1>
         <p class="lead">{course.summary}</p>
         {
-          session ? (
+          online ? (
             <>
               <dl class="facts">
-                <div><dt>When</dt><dd>{session.label}</dd></div>
-                <div><dt>Duration</dt><dd>{course.duration}, live</dd></div>
-                <div><dt>Online</dt><dd class="num">{formatRupees(session.price)}</dd></div>
+                <div><dt>Video</dt><dd>{online.chapters.length - 1} chapters, {online.runtime}</dd></div>
+                <div><dt>Access</dt><dd>12 months</dd></div>
+                <div><dt>Online</dt><dd class="num">{formatRupees(online.price)}</dd></div>
                 <div><dt>In the studio</dt><dd class="num">{formatPrice(course)}, any date</dd></div>
               </dl>
               <div class="ctas">
-                <Button href={signupHref(course)} variant="primary" external event="session-signup" data-umami-event-course={course.slug} data-umami-event-from="detail-top">
-                  Sign up for {session.shortDate}
+                <Button href={buyHref(course)} variant="primary" event="course-buy" data-umami-event-course={course.slug} data-umami-event-from="detail-top">
+                  Buy now
                 </Button>
                 <Button href={whatsappLink(`Hi Sona, I'd like to book the ${course.title} in the studio.`)} variant="ghost" icon="whatsapp" external event="course-detail-top-cta" data-umami-event-course={course.slug}>
                   Book an in-studio date
@@ -174,6 +171,36 @@ const metaDescription = metaBase + metaSuffix;
             </section>
           ))
         }
+        {
+          online && (
+            <>
+              <section class="module">
+                <h2>Inside the course</h2>
+                <ol class="chapters">
+                  {online.chapters.map((c) => (
+                    <li><span class="num at">{c.at}</span> {c.title}</li>
+                  ))}
+                </ol>
+              </section>
+              <div class="stills">
+                {online.stills.map((s) => (
+                  <img src={s.src} alt={s.alt} width="1200" height="675" loading="lazy" decoding="async" />
+                ))}
+              </div>
+              <section class="module">
+                <h2>Questions</h2>
+                <div class="faqs">
+                  {online.faqs.map((f) => (
+                    <details>
+                      <summary>{f.q}</summary>
+                      <p>{f.a}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            </>
+          )
+        }
       </div>
 
       <aside class="aside">
@@ -190,16 +217,14 @@ const metaDescription = metaBase + metaSuffix;
           )
         }
         {
-          session ? (
+          online ? (
             <div class="ask">
-              <h2>Live online: {session.label}</h2>
-              <p class="small">
-                <span class="num">{formatRupees(session.price)}</span>. You get the class
-                recording for a week, a bonus egg-based recipe, and WhatsApp support after
-                the class.
-              </p>
-              <Button href={signupHref(course)} variant="primary" external event="session-signup" data-umami-event-course={course.slug} data-umami-event-from="detail-sidebar">
-                Sign up for {session.shortDate}
+              <h2>Online course, <span class="num">{formatRupees(online.price)}</span></h2>
+              <ul class="incl small">
+                {online.includes.map((i) => <li>{i}</li>)}
+              </ul>
+              <Button href={buyHref(course)} variant="primary" event="course-buy" data-umami-event-course={course.slug} data-umami-event-from="detail-sidebar">
+                Buy now
               </Button>
               <p class="small">
                 Prefer to bake it in the studio? The in-person class is{" "}
@@ -373,6 +398,55 @@ const metaDescription = metaBase + metaSuffix;
     font-size: 14.5px;
   }
   .ask p {
+    color: var(--soft);
+  }
+  .incl {
+    padding-left: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--soft);
+  }
+
+  .chapters {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-width: min(62ch, 100%);
+  }
+  .chapters .at {
+    display: inline-block;
+    min-width: 3.5em;
+    color: var(--soft);
+    font-size: 14px;
+  }
+  .stills {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--space-3);
+  }
+  .stills img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+  }
+  .faqs {
+    display: flex;
+    flex-direction: column;
+    max-width: min(62ch, 100%);
+  }
+  .faqs details {
+    border-bottom: 1px solid var(--rule);
+    padding-block: var(--space-3);
+  }
+  .faqs summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .faqs p {
+    margin-top: var(--space-2);
     color: var(--soft);
   }
 

@@ -2,20 +2,20 @@
 import { featured, formatRupees } from "../data/courses";
 
 // Driven by the course data, not by site.announcement: deleting a course's
-// `session` removes its card feature and this bar in the same edit.
+// `online` removes its card feature and this bar in the same edit.
 const course = featured[0];
 const href = course ? `/classes/${course.slug}` : "";
 const here = course && Astro.url.pathname.replace(/\.html$/, "").endsWith(href);
 ---
 
 {
-  course && course.session && !here && (
+  course && course.online && !here && (
     <a class="announce" href={href} data-umami-event="banner-click" data-umami-event-course={course.slug}>
       <span class="wrap announce-inner">
-        <span class="tag">Live online</span>
+        <span class="tag">Online course</span>
         <span class="what">{course.title}</span>
-        <span class="when">{course.session.label} · {formatRupees(course.session.price)}</span>
-        <span class="go">Sign up <span aria-hidden="true">&rarr;</span></span>
+        <span class="when">Watch any time · {formatRupees(course.online.price)}</span>
+        <span class="go">See the course <span aria-hidden="true">&rarr;</span></span>
       </span>
     </a>
   )

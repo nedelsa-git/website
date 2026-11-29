@@ -50,12 +50,12 @@ const cta = `Hi Sona, I'd like to know about the next ${course.title} batch.`;
   }
   <div class="head">
     <span class="eyebrow">
-      {online ? `Online course · ${online.runtime}` : course.kind === "programme" ? "Programme" : "Short-term course"}
+      {online ? "Online course" : course.kind === "programme" ? "Programme" : "Short-term course"}
     </span>
     {!course.image && <h3><a href={`/classes/${course.slug}`}>{course.title}</a></h3>}
     <p class="meta">
       {/* Programmes show their length on the art instead, so it is not repeated. */}
-      {!showBadge && course.duration}
+      {!showBadge && (online ? online.runtime : course.duration)}
       {course.eggless && <> &middot; <span class="egg">100% eggless</span></>}
     </p>
     <p class="blurb small">{course.blurb}</p>
@@ -66,7 +66,6 @@ const cta = `Hi Sona, I'd like to know about the next ${course.title} batch.`;
       online ? (
         <span class="price num">
           {formatRupees(online.price)} <span class="price-note">online</span>
-          <span class="price-alt small">In the studio: {formatPrice(course)}, any date</span>
         </span>
       ) : (
         <span class="price num">{formatPrice(course)}</span>
@@ -130,12 +129,6 @@ const cta = `Hi Sona, I'd like to know about the next ${course.title} batch.`;
     font-size: 0.7em;
     font-weight: 500;
     color: var(--soft);
-  }
-  .price-alt {
-    display: block;
-    font-weight: 500;
-    color: var(--soft);
-    margin-top: 2px;
   }
   .card--full {
     opacity: 0.72;

@@ -56,7 +56,8 @@ export const courses: Course[] = [
     title: "Eggless Christmas Plum Cake",
     kind: "workshop",
     duration: "2 hours",
-    // In-studio price, any date on request. Confirmed by Ayan 2026-11-15.
+    // In-studio price, confirmed 2026-11-15. Not shown or in schema while
+    // `online` is set: the studio option was withdrawn 2026-11-29.
     price: 5000,
     priceConfirmed: true,
     eggless: true,
@@ -65,7 +66,7 @@ export const courses: Course[] = [
       "Sona's eggless Christmas plum cake as an online course: 11 chapters, recipe PDF and 3 months of WhatsApp support. ₹999, watch any time for 12 months.",
     summary:
       "Sona's eggless Christmas plum cake class, filmed and edited into an online course. Soak the fruit two ways, make molasses from scratch and bake a dark, moist plum cake, then store, feed and slice it. Watch at your own pace, any time for 12 months.",
-    blurb: "Online course, ₹999. Or bake it in the studio on a date you pick.",
+    blurb: "Online course, ₹999. Watch any time for 12 months.",
     modules: [
       {
         title: "What you learn",

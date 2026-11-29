@@ -24,7 +24,7 @@ const schema = {
   description: course.summary,
   url: `${site.url}/classes/${course.slug}`,
   provider: { "@type": "Organization", name: site.name, url: site.url },
-  ...(course.price
+  ...(course.price && !online
     ? {
         offers: {
           "@type": "Offer",
@@ -36,7 +36,7 @@ const schema = {
       }
     : {}),
   hasCourseInstance: [
-    ...publishedLocations.map((l) => ({
+    ...(online ? [] : publishedLocations).map((l) => ({
       "@type": "CourseInstance",
       courseMode: "Onsite",
       courseWorkload: course.duration,
@@ -113,14 +113,10 @@ const metaDescription = metaBase + metaSuffix;
                 <div><dt>Video</dt><dd>{online.chapters.length - 1} chapters, {online.runtime}</dd></div>
                 <div><dt>Access</dt><dd>12 months</dd></div>
                 <div><dt>Online</dt><dd class="num">{formatRupees(online.price)}</dd></div>
-                <div><dt>In the studio</dt><dd class="num">{formatPrice(course)}, any date</dd></div>
               </dl>
               <div class="ctas">
                 <Button href={buyHref(course)} variant="primary" event="course-buy" data-umami-event-course={course.slug} data-umami-event-from="detail-top">
                   Buy now
-                </Button>
-                <Button href={whatsappLink(`Hi Sona, I'd like to book the ${course.title} in the studio.`)} variant="ghost" icon="whatsapp" external event="course-detail-top-cta" data-umami-event-course={course.slug}>
-                  Book an in-studio date
                 </Button>
               </div>
             </>
@@ -226,11 +222,6 @@ const metaDescription = metaBase + metaSuffix;
               <Button href={buyHref(course)} variant="primary" event="course-buy" data-umami-event-course={course.slug} data-umami-event-from="detail-sidebar">
                 Buy now
               </Button>
-              <p class="small">
-                Prefer to bake it in the studio? The in-person class is{" "}
-                <span class="num">{formatPrice(course)}</span>, on a date that suits you.{" "}
-                <a href={whatsappLink(`Hi Sona, I'd like to book the ${course.title} in the studio.`)} target="_blank" rel="noopener noreferrer" data-umami-event="course-detail-sidebar-cta" data-umami-event-course={course.slug}>Message Sona</a>.
-              </p>
             </div>
           ) : (
             <div class="ask">

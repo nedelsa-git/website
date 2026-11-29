@@ -17,10 +17,6 @@ const online = course.online!;
 const price = formatRupees(online.price);
 const upiId = "nedelsa@ybl";
 
-// Google Forms only renders inside an iframe from its embed URL.
-const embedSrc = online.formUrl?.includes("docs.google.com/forms")
-  ? online.formUrl.replace(/viewform.*$/, "viewform?embedded=true")
-  : online.formUrl;
 const paidMessage = `Hi Sona, I've paid ${price} for the ${course.title} online course. Name: . Gmail: . Payment screenshot attached.`;
 ---
 
@@ -69,22 +65,17 @@ const paidMessage = `Hi Sona, I've paid ${price} for the ${course.title} online 
         <li class="step">
           <h2>Send your details</h2>
           {
-            embedSrc ? (
+            online.formUrl ? (
               <>
                 <p>
                   Your name, your Gmail address, your WhatsApp number and the payment
                   screenshot. The course is shared to that Gmail address, so check the spelling.
                 </p>
-                {/* Google sign-in cannot run inside an iframe, and in-app and Safari
-                    browsers block it there, so the new-tab button comes first. */}
-                <Button href={online.formUrl!} variant="primary" external event="buy-form-open" data-umami-event-course={course.slug}>
+                {/* Google refuses to embed a form with a file upload. */}
+                <Button href={online.formUrl} variant="primary" external event="buy-form-open" data-umami-event-course={course.slug}>
                   Open the form
                 </Button>
-                <p class="small">
-                  The form asks you to sign in with Google. Already signed in? You can fill it in
-                  right here.
-                </p>
-                <iframe src={embedSrc} title="Course purchase form" loading="lazy" class="form" />
+                <p class="small">The form opens in a new tab and asks you to sign in with Google.</p>
               </>
             ) : (
               <>
@@ -209,13 +200,6 @@ const paidMessage = `Hi Sona, I've paid ${price} for the ${course.title} online 
     font-size: 22px;
     font-weight: 650;
     user-select: all;
-  }
-  .form {
-    width: 100%;
-    height: 1400px;
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-md);
-    background: #fff;
   }
 
   .aside {

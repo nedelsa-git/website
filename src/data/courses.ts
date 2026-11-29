@@ -159,14 +159,15 @@ export const courses: Course[] = [
         },
         {
           q: "How do I get the course?",
-          a: "Once your payment is checked, Sona shares a Google Drive folder with the video and the recipe PDF to the email you give. Drive needs a Google account, so use your Gmail address and check the spelling.",
+          a: "Within 4 hours of your payment, Sona shares a Google Drive folder with the video and the recipe PDF to the email you give. Drive needs a Google account, so use your Gmail address and check the spelling.",
         },
         {
           q: "Can I share it, or get a refund?",
           a: "The course is for the buyer only, so please don't share or forward it. There are no refunds or transfers. If we can't give you access, you get a full refund.",
         },
       ],
-      formUrl: null,
+      formUrl:
+        "https://docs.google.com/forms/d/e/1FAIpQLSeMhDjbebKHMMfQpvYt7le_lRIFn95ospWr9LoBk0F3tLezwQ/viewform",
     },
   },
 

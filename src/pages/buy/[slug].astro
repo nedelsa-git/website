@@ -75,11 +75,16 @@ const paidMessage = `Hi Sona, I've paid ${price} for the ${course.title} online 
                   Your name, your Gmail address, your WhatsApp number and the payment
                   screenshot. The course is shared to that Gmail address, so check the spelling.
                 </p>
-                <iframe src={embedSrc} title="Course purchase form" loading="lazy" class="form" />
+                {/* Google sign-in cannot run inside an iframe, and in-app and Safari
+                    browsers block it there, so the new-tab button comes first. */}
+                <Button href={online.formUrl!} variant="primary" external event="buy-form-open" data-umami-event-course={course.slug}>
+                  Open the form
+                </Button>
                 <p class="small">
-                  Form not loading?{" "}
-                  <a href={online.formUrl} target="_blank" rel="noopener noreferrer" data-umami-event="buy-form-open" data-umami-event-course={course.slug}>Open it in a new tab</a>.
+                  The form asks you to sign in with Google. Already signed in? You can fill it in
+                  right here.
                 </p>
+                <iframe src={embedSrc} title="Course purchase form" loading="lazy" class="form" />
               </>
             ) : (
               <>
@@ -100,8 +105,8 @@ const paidMessage = `Hi Sona, I've paid ${price} for the ${course.title} online 
         <div class="box">
           <h2>What happens next</h2>
           <p class="small">
-            Sona checks your payment and shares a Google Drive folder with the video and the
-            recipe PDF to your Gmail address. Open it from the email Google sends you, signed in
+            Within 4 hours, Sona checks your payment and shares a Google Drive folder with the
+            video and the recipe PDF to your Gmail address. Open it from the email Google sends you, signed in
             to that account.
           </p>
         </div>

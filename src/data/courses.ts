@@ -109,6 +109,10 @@ export const courses: Course[] = [
       ],
       stills: [
         {
+          src: "/images/plum-course/sona.webp",
+          alt: "Sona holding the finished eggless plum cake, talking to camera",
+        },
+        {
           src: "/images/plum-course/soak.webp",
           alt: "Grape juice poured over chopped dried fruit in a pan for the instant soak",
         },

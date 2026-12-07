@@ -27,7 +27,3 @@
 /events                   /offerings                 301
 /events/*                 /offerings                 301
 
-# --- blog: currently one placeholder post ("Blog Post Title One").
-# When the real blog ships, delete these two lines first. ---
-/blog                     /                          301
-/blog/*                   /                          301

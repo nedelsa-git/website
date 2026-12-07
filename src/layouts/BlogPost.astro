@@ -1,0 +1,65 @@
+---
+// Layout for markdown posts in src/pages/blog/. Frontmatter supplies
+// seoTitle (<= 42 chars, the suffix is added by Base), description, date
+// (ISO) and optional image.
+import Base from "./Base.astro";
+import CurvedSection from "../components/CurvedSection.astro";
+import { site } from "../data/site";
+
+const { frontmatter } = Astro.props;
+const url = `${site.url}${Astro.url.pathname.replace(/\.html$/, "")}`;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: frontmatter.title,
+  description: frontmatter.description,
+  datePublished: frontmatter.date,
+  author: { "@type": "Person", name: site.founder.name, url: `${site.url}/about` },
+  publisher: { "@type": "Organization", name: site.name, url: site.url },
+  mainEntityOfPage: url,
+  ...(frontmatter.image && { image: `${site.url}${frontmatter.image}` }),
+};
+const published = new Date(frontmatter.date).toLocaleDateString("en-IN", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+---
+
+<Base title={frontmatter.seoTitle} description={frontmatter.description} schema={schema} ogImage={frontmatter.image}>
+  <CurvedSection tone="cream">
+    <article class="post prose">
+      <p class="eyebrow"><a href="/blog">Blog</a> · {published}</p>
+      {frontmatter.image && <img class="hero" src={frontmatter.image} alt={frontmatter.imageAlt ?? ""} />}
+      <slot />
+    </article>
+  </CurvedSection>
+</Base>
+
+<style>
+  .post {
+    margin-inline: auto;
+  }
+  .post :global(h1) {
+    margin-block: var(--space-3) var(--space-5);
+  }
+  .post :global(h2) {
+    margin-block: var(--space-7) var(--space-3);
+  }
+  .post :global(h3) {
+    margin-block: var(--space-5) var(--space-2);
+  }
+  .post :global(p),
+  .post :global(ul) {
+    margin-block: 0 var(--space-4);
+  }
+  .post :global(li) {
+    margin-block: var(--space-1);
+  }
+  .hero {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg, 16px);
+    margin-block-end: var(--space-5);
+  }
+</style>

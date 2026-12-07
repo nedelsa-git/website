@@ -94,7 +94,7 @@ if (!existsSync(redirects)) {
   // Every old URL from the Squarespace sitemap must be covered.
   const legacy = [
     "/home", "/welcome", "/contactus", "/list-of-courses", "/short-term-classes",
-    "/beginner-baking-course", "/advanced-baking-course", "/podcast", "/events", "/blog",
+    "/beginner-baking-course", "/advanced-baking-course", "/podcast", "/events", // "/blog" is a live page now
   ];
   const missing = legacy.filter((u) => !rules.some((r) => r.split(/\s+/)[0] === u));
   if (missing.length) fail(`legacy URLs with no redirect: ${missing.join(", ")}`);

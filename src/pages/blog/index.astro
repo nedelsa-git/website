@@ -1,0 +1,52 @@
+---
+import Base from "../../layouts/Base.astro";
+import CurvedSection from "../../components/CurvedSection.astro";
+
+const posts = Object.values(import.meta.glob("./*.md", { eager: true }) as Record<string, any>)
+  .map((p) => ({ ...p.frontmatter, url: p.url }))
+  .sort((a, b) => b.date.localeCompare(a.date));
+---
+
+<Base
+  title="Baking Blog"
+  description="Recipes, class news and baking tips from Sona at Nedelsa, with baking classes in Central Delhi and Greater Noida."
+>
+  <CurvedSection tone="cream">
+    <div class="prose list">
+      <h1>Blog</h1>
+      <ul>
+        {
+          posts.map((p) => (
+            <li>
+              <a href={p.url}>{p.title}</a>
+              <p>{p.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </CurvedSection>
+</Base>
+
+<style>
+  .list {
+    margin-inline: auto;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  li {
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--rule);
+  }
+  li a {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--ink);
+  }
+  li p {
+    margin: var(--space-2) 0 0;
+    color: var(--soft);
+  }
+</style>

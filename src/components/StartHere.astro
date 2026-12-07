@@ -1,0 +1,95 @@
+---
+// "Not sure where to start?" — three paths, one recommendation each, so an
+// undecided visitor gets an answer without opening a chat first.
+import { courses } from "../data/courses";
+import { whatsappLink, enquiryMessage } from "../data/site";
+
+const bySlug = (s: string) => courses.find((c) => c.slug === s);
+const online = courses.find((c) => c.online);
+
+const paths = [
+  {
+    who: "New to baking",
+    text: "Start with a short course. Tea cakes are the gentlest first bake, and you go home with everything you make.",
+    course: bySlug("eggless-tea-cakes"),
+  },
+  {
+    who: "Want to sell from home",
+    text: "The Home-Baker Starter Pack ends with photography, pricing and packaging, so you finish ready to take orders.",
+    course: bySlug("home-baker-starter-pack"),
+  },
+  online
+    ? {
+        who: "Can't come to the studio",
+        text: "Learn from home with a recorded online course you can watch any time.",
+        course: online,
+      }
+    : {
+        who: "Want a strong foundation",
+        text: "The Beginner Baking Course takes you from the basics to a finished celebration cake over three weeks.",
+        course: bySlug("beginner-baking-course"),
+      },
+].filter((p) => p.course);
+---
+
+<div class="start">
+  <span class="eyebrow">Not sure where to start?</span>
+  <h2>Pick the line that sounds like you</h2>
+  <ul>
+    {
+      paths.map((p) => (
+        <li>
+          <h3>{p.who}</h3>
+          <p>{p.text}</p>
+          <a href={`/classes/${p.course!.slug}`} data-umami-event="start-here" data-umami-event-course={p.course!.slug}>
+            {p.course!.title} &rarr;
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="still">
+    Still unsure?{" "}
+    <a href={whatsappLink(enquiryMessage())} rel="noopener noreferrer" target="_blank" data-umami-event="not-sure-cta">Tell Sona what you want to bake</a>{" "}
+    and she'll suggest a class.
+  </p>
+</div>
+
+<style>
+  .start h2 {
+    margin-block: var(--space-2) var(--space-5);
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: var(--space-4);
+  }
+  li {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  li p {
+    margin: 0;
+    color: var(--soft);
+    flex: 1;
+  }
+  li a {
+    color: var(--terra);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  li a:hover {
+    text-decoration: underline;
+  }
+  .still {
+    margin-top: var(--space-5);
+  }
+</style>

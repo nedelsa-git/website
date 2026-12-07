@@ -50,7 +50,7 @@ Studio classes are fully hands-on, and you take home what you bake. Whether you 
 
 ### Programmes
 
-- Beginner Baking Course, 3 weeks, ₹27,000: sponges, tea cakes, celebration cakes, muffins and cupcakes
+- Beginner Baking Course, 3 weeks, ₹27,000 + GST: sponges, tea cakes, celebration cakes, muffins and cupcakes
 - Home-Baker Starter Pack, 4 weeks: seven modules covering baking basics, tea cakes, gourmet cookies, celebration cakes, cupcakes and muffins, finishing with photography, pricing and packaging for anyone who wants to sell
 
 ### Short-term courses

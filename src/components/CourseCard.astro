@@ -1,7 +1,7 @@
 ---
 import Button from "./Button.astro";
 import { buyHref, formatPrice, formatRupees, type Course } from "../data/courses";
-import { whatsappLink } from "../data/site";
+import { whatsappLink, enquiryMessage } from "../data/site";
 
 interface Props {
   course: Course;
@@ -23,7 +23,7 @@ const seatLabel = !hasSeats
       : `${seats} seats`;
 const showBadge = course.kind === "programme" && Boolean(course.image);
 const online = course.online;
-const cta = `Hi Sona, I'd like to know about the next ${course.title} batch.`;
+const cta = enquiryMessage(course.title);
 ---
 
 <article class:list={["card", soldOut && "card--full"]}>

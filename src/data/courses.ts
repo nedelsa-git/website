@@ -3,8 +3,9 @@
 // on 2026-07-30. Typos in the source have been corrected; wording has not
 // been rewritten — porting content unchanged is what protects the rankings.
 //
-// PRICES: displayed as a single all-in number — no "+ GST" anywhere, by
-// instruction 2026-08-02. The Beginner Baking Course fee (Rs 27,000) is
+// PRICES: studio prices are shown as "₹X + GST" (Ayan, 2026-12-07: students
+// pay 18% GST on top, e.g. ₹27,000 was invoiced as ₹31,860). The online
+// course price is flat and carries no suffix. The Beginner Baking Course fee (Rs 27,000) is
 // confirmed. The rest are still NEEDS CONFIRMATION and the seven short-term
 // courses render "Ask for pricing" until real numbers arrive.
 
@@ -636,6 +637,23 @@ export const courses: Course[] = [
 
 export const programmes = courses.filter((c) => c.kind === "programme");
 export const workshops = courses.filter((c) => c.kind === "workshop" && !c.online);
+
+/** "The Baker's Three": any 3 short-term masterclasses for one price.
+    ₹18,000 is what a student actually paid for three (2026); Ayan approved
+    the bundle 2026-12-07. Copy lives in ../sales/bundle-copy.md. */
+export const bundle = {
+  name: "The Baker's Three",
+  price: 18000,
+  size: 3,
+  trios: [
+    { name: "Café Counter", line: "Bread, doughnuts and cookies for a café-style counter.",
+      slugs: ["all-about-breads", "doughnuts-masterclass", "eggless-cookies-masterclass"] },
+    { name: "Eggless Home Bakery", line: "All three are eggless, for selling to neighbours and friends.",
+      slugs: ["eggless-tea-cakes", "eggless-muffins", "eggless-brownies"] },
+    { name: "Party Box", line: "For birthday and festive orders.",
+      slugs: ["cupcake-masterclass", "eggless-brownies", "eggless-cookies-masterclass"] },
+  ],
+};
 /** Courses sold as a recorded online course: shown above everything else. */
 export const featured = courses.filter((c) => c.online);
 
@@ -649,5 +667,5 @@ export function buyHref(c: Course): string {
 
 export function formatPrice(c: Course): string {
   if (c.price === null) return "Ask for pricing";
-  return formatRupees(c.price);
+  return `${formatRupees(c.price)} + GST`;
 }

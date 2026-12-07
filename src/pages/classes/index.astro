@@ -3,6 +3,8 @@ import Base from "../../layouts/Base.astro";
 import CourseCard from "../../components/CourseCard.astro";
 import FeaturedSession from "../../components/FeaturedSession.astro";
 import CurvedSection from "../../components/CurvedSection.astro";
+import StartHere from "../../components/StartHere.astro";
+import BakersThree from "../../components/BakersThree.astro";
 import { programmes, workshops, courses, featured } from "../../data/courses";
 import { site } from "../../data/site";
 
@@ -36,6 +38,10 @@ const itemList = {
     </div>
   </CurvedSection>
 
+  <CurvedSection tone="cream">
+    <StartHere />
+  </CurvedSection>
+
   {featured.length > 0 && (
     <CurvedSection tone="cream" id="next-live-class">
       <FeaturedSession />
@@ -63,6 +69,10 @@ const itemList = {
     <div class="grid grid--3">
       {workshops.map((c) => <CourseCard course={c} />)}
     </div>
+  </CurvedSection>
+
+  <CurvedSection tone="cream">
+    <BakersThree />
   </CurvedSection>
 </Base>
 

@@ -1,0 +1,106 @@
+---
+import Button from "./Button.astro";
+import { bundle, courses, workshops, formatRupees } from "../data/courses";
+import { whatsappLink } from "../data/site";
+
+const title = (slug: string) => courses.find((c) => c.slug === slug)?.title ?? slug;
+const prefill = `Hi Sona, I'd like the Baker's Three bundle. The classes I'm thinking of: __. My location is __, preferences __`;
+---
+
+<div class="b3" id="bakers-three">
+  <div class="intro">
+    <span class="eyebrow">Masterclass bundle</span>
+    <h2>{bundle.name}</h2>
+    <p>
+      Choose any three of our short-term masterclasses and learn them hands-on with Sona. Not
+      sure which three? Start with one of the sets below, or tell Sona what you want to bake
+      and she'll suggest some.
+    </p>
+    <ul class="facts">
+      <li>Any {bundle.size} of our {workshops.length} short-term masterclasses</li>
+      <li><b class="num">{formatRupees(bundle.price)} + GST</b> for all three</li>
+      <li>A <span class="num">₹2,000</span> deposit holds your place</li>
+      <li>You take home everything you bake</li>
+      <li>Sona fixes the dates with you on WhatsApp</li>
+    </ul>
+    <Button href={whatsappLink(prefill)} variant="primary" icon="whatsapp" external event="bundle-cta">
+      Choose my three
+    </Button>
+  </div>
+  <ul class="trios">
+    {
+      bundle.trios.map((t) => (
+        <li>
+          <h3>{t.name}</h3>
+          <p>{t.line}</p>
+          <ol>
+            {t.slugs.map((s) => (
+              <li><a href={`/classes/${s}`}>{title(s)}</a></li>
+            ))}
+          </ol>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .b3 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: var(--space-7);
+    align-items: start;
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-xl);
+    padding: clamp(24px, 4vw, 44px);
+  }
+  @media (max-width: 860px) {
+    .b3 {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+  }
+  .intro h2 {
+    margin-block: var(--space-2) var(--space-3);
+  }
+  .facts {
+    padding-left: 1.1em;
+    margin: var(--space-4) 0 var(--space-5);
+  }
+  .facts li {
+    margin-block: var(--space-1);
+  }
+  .trios {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .trios > li {
+    background: var(--sand);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5);
+  }
+  .trios h3 {
+    margin: 0;
+  }
+  .trios p {
+    margin: var(--space-1) 0 var(--space-2);
+    color: var(--soft);
+  }
+  .trios ol {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+  .trios a {
+    color: var(--terra);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .trios a:hover {
+    text-decoration: underline;
+  }
+</style>

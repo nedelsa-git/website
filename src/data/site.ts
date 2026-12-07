@@ -93,7 +93,7 @@ export const site = {
   // on the current site. Swap `mode` to "form" or "both" when decided.
   enquiry: {
     mode: "whatsapp" as "whatsapp" | "form" | "both",
-    defaultMessage: "Hi! I want to enquire about baking classes at Nedelsa.",
+    defaultMessage: "Hi! I want to enquire about baking classes at Nedelsa. My location is __, preferences __",
   },
 } as const;
 
@@ -104,6 +104,14 @@ export const locationLine = [
   ...publishedLocations.map((l) => l.name),
   ...(site.onlineClasses ? ["Online"] : []),
 ].join(" · ");
+
+/** Course enquiry text. The blanks ask for area and timing up front, which
+    saves the "Where are you based?" round trip in every chat. */
+export function enquiryMessage(courseTitle?: string): string {
+  return courseTitle
+    ? `Hi Sona, I'd like to know about the next ${courseTitle} batch. My location is __, preferences __`
+    : site.enquiry.defaultMessage;
+}
 
 /** Builds a wa.me deep link with a prefilled, course-specific message. */
 export function whatsappLink(message?: string): string {

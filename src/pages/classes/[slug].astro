@@ -3,8 +3,8 @@ import Base from "../../layouts/Base.astro";
 import Button from "../../components/Button.astro";
 import CourseCard from "../../components/CourseCard.astro";
 import CurvedSection from "../../components/CurvedSection.astro";
-import { buyHref, courses, formatPrice, formatRupees, type Course } from "../../data/courses";
-import { site, publishedLocations, locationLine, whatsappLink } from "../../data/site";
+import { buyHref, bundle, courses, formatPrice, formatRupees, type Course } from "../../data/courses";
+import { site, publishedLocations, locationLine, whatsappLink, enquiryMessage } from "../../data/site";
 
 export function getStaticPaths() {
   return courses.map((course) => ({ params: { slug: course.slug }, props: { course } }));
@@ -30,6 +30,12 @@ const schema = {
           "@type": "Offer",
           price: course.price,
           priceCurrency: "INR",
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            price: course.price,
+            priceCurrency: "INR",
+            valueAddedTaxIncluded: false,
+          },
           category: "Paid",
           url: `${site.url}/classes/${course.slug}`,
         },
@@ -74,7 +80,7 @@ const schema = {
   ],
 };
 
-const enquiry = `Hi Sona, I'd like to know about the next ${course.title} batch.`;
+const enquiry = enquiryMessage(course.title);
 
 // A hard slice(0, 155) cut two of these mid-word ("...a finished celebr"). Trim
 // on a word boundary instead, and append the cities — the short summaries name
@@ -131,6 +137,11 @@ const metaDescription = metaBase + metaSuffix;
               <Button href={whatsappLink(enquiry)} variant="primary" icon="whatsapp" external event="course-detail-top-cta" data-umami-event-course={course.slug}>
                 Ask about the next batch
               </Button>
+              {course.kind === "workshop" && (
+                <p class="bundle-note">
+                  This class is part of <a href="/classes#bakers-three">the Baker's Three</a>: any 3 masterclasses for <span class="num">{formatRupees(bundle.price)} + GST</span>.
+                </p>
+              )}
             </>
           )
         }
@@ -254,6 +265,17 @@ const metaDescription = metaBase + metaSuffix;
 </Base>
 
 <style>
+  .bundle-note {
+    margin-top: var(--space-3);
+    font-size: 0.95rem;
+    color: var(--soft);
+  }
+  .bundle-note a {
+    color: var(--terra);
+  }
+  .bundle-note .num {
+    white-space: nowrap;
+  }
   .crumbs {
     display: flex;
     gap: var(--space-2);

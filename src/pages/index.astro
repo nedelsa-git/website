@@ -7,6 +7,8 @@ import FeaturedSession from "../components/FeaturedSession.astro";
 import CurvedSection from "../components/CurvedSection.astro";
 import CalloutBand from "../components/CalloutBand.astro";
 import ArchImage from "../components/ArchImage.astro";
+import StartHere from "../components/StartHere.astro";
+import BakersThree from "../components/BakersThree.astro";
 import PhotoWall from "../components/PhotoWall.astro";
 import Reviews from "../components/Reviews.astro";
 import { hasReviews, aggregate } from "../data/reviews";
@@ -141,6 +143,16 @@ const tailoring = [
     <p class="more">
       <a href="/classes">All {workshops.length} short-term courses</a>
     </p>
+  </CurvedSection>
+
+  <!-- ---------- bundle ---------- -->
+  <CurvedSection tone="sand">
+    <BakersThree />
+  </CurvedSection>
+
+  <!-- ---------- start here ---------- -->
+  <CurvedSection tone="sand">
+    <StartHere />
   </CurvedSection>
 
   <!-- ---------- built around you ---------- -->

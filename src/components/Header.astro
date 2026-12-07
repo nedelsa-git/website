@@ -8,7 +8,7 @@ const nav = [
   { href: "/offerings", label: "Offerings" },
   { href: "/reviews", label: "Reviews" },
   { href: "/about", label: "About Sona" },
-  { href: "/contact", label: "Contact" },
+  { href: "/blog", label: "Blog" },
 ];
 ---
 
@@ -40,8 +40,8 @@ const nav = [
         {/* Calls are the main enquiry channel from Google; a tel: link in
             the sticky header keeps one tap away on every page. */}
         <li class="nav-cta">
-          <Button href={`tel:${site.contact.phone}`} variant="ghost" icon="phone" event="header-call">Call</Button>
-          <Button href={whatsappLink()} variant="primary" icon="whatsapp" external event="header-cta">Ask about a class</Button>
+          <Button href={`tel:${site.contact.phone}`} variant="ghost" icon="phone" event="header-call" class="call-btn"><span class="call-label">Call</span></Button>
+          <Button href={whatsappLink()} variant="primary" icon="whatsapp" external event="header-cta">Message on WhatsApp</Button>
         </li>
       </ul>
     </nav>
@@ -126,6 +126,22 @@ const nav = [
   nav a[aria-current="page"] {
     border-bottom-color: var(--olive);
     color: var(--olive-deep);
+  }
+
+  /* On narrow phones the Call button drops to its icon so both buttons
+     stay on one row under the nav. The label stays for screen readers. */
+  @media (max-width: 420px) {
+    .nav-cta :global(.call-btn) {
+      padding-inline: 14px;
+    }
+    .call-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   }
 
   @media (max-width: 860px) {

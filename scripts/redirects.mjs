@@ -12,7 +12,7 @@
 // later needs no second list. Wildcard rules cannot be expressed as files and
 // are reported, not silently dropped.
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const DIST = new URL("../dist/", import.meta.url).pathname;
@@ -61,5 +61,11 @@ for (const line of readFileSync(MAP, "utf8").split("\n")) {
   console.log(`  ok    ${from} -> ${to}`);
   written++;
 }
+
+// Squarespace served its sitemap at /sitemap.xml, which is where Google (and
+// any old Search Console submission) still looks. Astro writes the index to
+// sitemap-index.xml, so publish the same file under the old name too.
+copyFileSync(join(DIST, "sitemap-index.xml"), join(DIST, "sitemap.xml"));
+console.log("  ok    /sitemap.xml (copy of sitemap-index.xml)");
 
 console.log(`\n  ${written} redirect pages written, ${skipped} skipped.`);

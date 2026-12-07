@@ -36,10 +36,10 @@ export type Review = {
   featured?: boolean;
 };
 
-/** Read off the profile on 2026-07-30. Update when the count moves. */
+/** Read off the profile on 2026-12-07 (Maps: 5.0, 33). Update when the count moves. */
 export const aggregate: { rating: number; count: number } | null = {
   rating: 5.0,
-  count: 28,
+  count: 33,
 };
 
 export const reviews: Review[] = [

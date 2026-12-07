@@ -37,7 +37,10 @@ const nav = [
         {/* Part of the same wrapping list as the links so it flows next to
             "Contact" instead of dropping onto its own full-width row when
             the nav wraps on narrow screens. */}
+        {/* Calls are the main enquiry channel from Google; a tel: link in
+            the sticky header keeps one tap away on every page. */}
         <li class="nav-cta">
+          <Button href={`tel:${site.contact.phone}`} variant="ghost" icon="phone" event="header-call">Call</Button>
           <Button href={whatsappLink()} variant="primary" icon="whatsapp" external event="header-cta">Ask about a class</Button>
         </li>
       </ul>
@@ -104,9 +107,12 @@ const nav = [
     flex-wrap: wrap;
   }
   .nav-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
     margin-inline-start: var(--space-2);
   }
-  nav a {
+  nav li:not(.nav-cta) a {
     color: var(--ink);
     text-decoration: none;
     font-size: 15px;
@@ -114,7 +120,7 @@ const nav = [
     padding-block: var(--space-2);
     border-bottom: 2px solid transparent;
   }
-  nav a:hover {
+  nav li:not(.nav-cta) a:hover {
     border-bottom-color: var(--crust);
   }
   nav a[aria-current="page"] {

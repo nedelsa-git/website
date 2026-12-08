@@ -8,7 +8,6 @@ const nav = [
   { href: "/offerings", label: "Offerings" },
   { href: "/reviews", label: "Reviews" },
   { href: "/about", label: "About Sona" },
-  { href: "/blog", label: "Blog" },
 ];
 ---
 
@@ -152,6 +151,23 @@ const nav = [
        "baking classes near me" on a phone, and it is the conversion path. */
     nav ul {
       gap: var(--space-4);
+    }
+  }
+
+  /* Phones: the four links sit on one row, the buttons on the row below. */
+  @media (max-width: 480px) {
+    nav {
+      width: 100%;
+    }
+    nav ul {
+      gap: var(--space-3) var(--space-4);
+    }
+    nav li:not(.nav-cta) a {
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .nav-cta {
+      margin-inline-start: 0;
     }
   }
 </style>

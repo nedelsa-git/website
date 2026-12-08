@@ -2,6 +2,21 @@
 // Values marked NEEDS CONFIRMATION were carried over from the Squarespace site
 // or inferred; see CONTENT-NEEDED.md at the repo root.
 
+/** The first WhatsApp message, laid out as a short form so Sona gets
+    everything she needs to reply with dates and a price in one go. */
+function enquiryTemplate(course = ""): string {
+  return [
+    "Hi Sona! I'd like to join a baking class 🙂",
+    "",
+    "Name: ",
+    `Course: ${course}`,
+    "I live in: ",
+    "Weekdays or weekends: ",
+    "In the studio or online: ",
+    "I'd like to start: (this month / next month / just exploring)",
+  ].join("\n");
+}
+
 export const site = {
   name: "Nedelsa by Sona",
   shortName: "Nedelsa",
@@ -93,7 +108,7 @@ export const site = {
   // on the current site. Swap `mode` to "form" or "both" when decided.
   enquiry: {
     mode: "whatsapp" as "whatsapp" | "form" | "both",
-    defaultMessage: "Hi! I want to enquire about baking classes at Nedelsa. My location is __, preferences __",
+    defaultMessage: enquiryTemplate(),
   },
 } as const;
 
@@ -105,12 +120,9 @@ export const locationLine = [
   ...(site.onlineClasses ? ["Online"] : []),
 ].join(" · ");
 
-/** Course enquiry text. The blanks ask for area and timing up front, which
-    saves the "Where are you based?" round trip in every chat. */
+/** Course enquiry text: course-specific when a title is given. */
 export function enquiryMessage(courseTitle?: string): string {
-  return courseTitle
-    ? `Hi Sona, I'd like to know about the next ${courseTitle} batch. My location is __, preferences __`
-    : site.enquiry.defaultMessage;
+  return enquiryTemplate(courseTitle);
 }
 
 /** Builds a wa.me deep link with a prefilled, course-specific message. */

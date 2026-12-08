@@ -1,10 +1,10 @@
 ---
 import Button from "./Button.astro";
 import { bundle, courses, workshops, formatRupees } from "../data/courses";
-import { whatsappLink } from "../data/site";
+import { whatsappLink, enquiryMessage } from "../data/site";
 
 const title = (slug: string) => courses.find((c) => c.slug === slug)?.title ?? slug;
-const prefill = `Hi Sona, I'd like the Baker's Three bundle. The classes I'm thinking of: __. My location is __, preferences __`;
+const prefill = enquiryMessage("Baker's Three bundle (my three: )");
 ---
 
 <div class="b3" id="bakers-three">
